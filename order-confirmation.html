@@ -1,0 +1,388 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your ANEKYA order confirmation.">
+    <title>Order Confirmed | ANEKYA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/order-confirmation.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body class="confirmation-page">
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+        <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+    <main class="confirmation-section">
+        <section class="confirmation-card">
+
+            <div class="confirmation-icon" aria-hidden="true">âœ“</div>
+
+            <p class="checkout-eyebrow">THANK YOU FOR CHOOSING ANEKYA</p>
+
+            <h1>Your Order Has Been Placed</h1>
+
+            <p class="confirmation-description"
+               id="confirmationMessage"
+               role="status"
+               aria-live="polite">
+                Retrieving your order details...
+            </p>
+
+            <div class="confirmation-details" id="confirmationDetails" hidden>
+
+                <div class="confirmation-row">
+                    <span>Order reference</span>
+                    <strong id="confirmationOrderNumber">â€”</strong>
+                </div>
+
+                <div class="confirmation-row">
+                    <span>Total payable</span>
+                    <strong id="confirmationTotal">â€”</strong>
+                </div>
+
+                <div class="confirmation-row">
+                    <span>Payment method</span>
+                    <strong id="confirmationPaymentMethod">â€”</strong>
+                </div>
+
+                <div class="confirmation-row">
+                    <span>Payment status</span>
+                    <strong id="confirmationPaymentStatus">â€”</strong>
+                </div>
+
+                <div class="confirmation-row">
+                    <span>Order status</span>
+                    <strong id="confirmationOrderStatus">â€”</strong>
+                </div>
+
+            </div>
+
+            <!-- UPI PAYMENT SECTION -->
+            <div class="confirmation-payment" id="upiPaymentPanel" hidden>
+
+                <strong>Complete your UPI payment</strong>
+
+                <p id="upiPaymentDescription">
+                    Complete your payment using your preferred UPI method.
+                </p>
+
+                <button
+                    type="button"
+                    id="upiPaymentButton"
+                    class="confirmation-button">
+                    Pay using UPI
+                </button>
+
+                <p class="payment-disclaimer">
+                    Your payment will remain pending until ANEKYA verifies receipt.
+                    Opening a UPI app or scanning a QR code does not confirm payment.
+                </p>
+
+            </div>
+
+            <!-- UPI PAYMENT MODAL -->
+            <dialog 
+    id="upiPaymentModal"
+    class="upi-payment-modal"
+    aria-labelledby="upiModalTitle"
+    aria-describedby="upiModalDescription">
+
+                <div class="upi-modal-content">
+
+                    <button
+                        type="button"
+                        id="closeUPIModal"
+                        class="upi-modal-close"
+                        aria-label="Close payment window">
+                        &times;
+                    </button>
+
+                    <div class="upi-modal-heading">
+                        <span class="checkout-eyebrow">ANEKYA SECURE CHECKOUT</span>
+                        <h2 id="upiModalTitle">Choose Your Payment Method</h2>
+<p id="upiModalDescription">
+    Complete your payment using either of the options below.
+</p>
+                    </div>
+
+                    <div class="upi-amount-box">
+                        <span>Total Amount</span>
+                        <strong id="upiModalAmount">â‚¹0</strong>
+                        <small id="upiModalOrderReference"></small>
+                    </div>
+
+                    <div class="upi-payment-choices">
+
+                        <!-- OPTION 1: DIRECT UPI -->
+                        <section class="upi-choice-card">
+
+                            <div class="upi-choice-heading">
+                                <span class="upi-choice-number">01</span>
+                                <div>
+                                    <h3>Pay Directly</h3>
+                                    <p>Open your preferred UPI application.</p>
+                                </div>
+                            </div>
+
+                            <div class="upi-app-list">
+                                <span>Google Pay</span>
+                                <span>PhonePe</span>
+                                <span>Paytm</span>
+                                <span>Other UPI Apps</span>
+                            </div>
+
+                            <a
+                                id="directUPIPayButton"
+                                class="confirmation-button upi-direct-button"
+                                href="#">
+                                Pay Directly
+                                <span aria-hidden="true">â†’</span>
+                            </a>
+
+                        </section>
+
+                        <!-- OPTION 2: DYNAMIC QR -->
+                        <section class="upi-choice-card">
+
+                            <div class="upi-choice-heading">
+                                <span class="upi-choice-number">02</span>
+                                <div>
+                                    <h3>Pay Using Dynamic QR</h3>
+                                    <p>Scan using any compatible UPI application.</p>
+                                </div>
+                            </div>
+
+                            <div class="upi-qr-container">
+                                <div id="upiQRCode" class="upi-qr-code"></div>
+                                <p id="upiQRStatus" role="status" aria-live="polite">
+                                    Preparing your payment QR code...
+                                </p>
+                            </div>
+
+                            <p class="upi-qr-instruction">
+                                Scan this QR code using Google Pay, PhonePe,
+                                Paytm or another UPI app.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                    <div class="upi-modal-footer">
+                        <p>
+                            Payee:
+                            <strong id="upiModalPayee">ANEKYA</strong>
+                        </p>
+
+                        <p>
+                            UPI ID:
+                            <strong id="upiModalID"></strong>
+                        </p>
+
+                        <p class="payment-disclaimer">
+                            Payment is subject to verification by ANEKYA.
+                        </p>
+                    </div>
+
+                </div>
+
+            </dialog>
+
+            <!-- PAGE ACTIONS -->
+            <div id="confirmationActions" hidden>
+                <a href="index.html" class="confirmation-button">
+                    Continue Shopping
+                </a>
+
+                <a href="my-profile.html" class="confirmation-button secondary">
+                    My Profile
+                </a>
+            </div>
+
+        </section>
+    </main>
+<!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+    <script type="module" src="js/order-confirmation.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

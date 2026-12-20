@@ -1,0 +1,2992 @@
+
+/* =====================================================
+   ANEKYA - GLOBAL DESIGN SYSTEM
+   Brand: Adorn your Legacy
+===================================================== */
+
+/* 1. GLOBAL VARIABLES */
+
+:root {
+    --burgundy: #641D25;
+    --deep-wine: #40151A;
+    --wine-light: #812F38;
+
+    --cream: #F9EBDD;
+    --soft-cream: #FFF9F2;
+    --warm-cream: #F3E3D4;
+
+    --gold: #B88A55;
+    --light-gold: #D8B98C;
+
+    --text-primary: #321C1D;
+    --text-secondary: #806B67;
+    --text-light: #F9EBDD;
+
+    --border: #E8D8C9;
+    --white: #FFFFFF;
+
+    --success: #397A58;
+    --danger: #B33A3A;
+    --warning: #B17B32;
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Lato', Arial, sans-serif;
+
+    --container-width: 1440px;
+
+    --shadow-small:
+        0 3px 12px rgba(64, 21, 26, 0.06);
+
+    --shadow-medium:
+        0 8px 25px rgba(64, 21, 26, 0.10);
+
+    --shadow-large:
+        0 15px 40px rgba(64, 21, 26, 0.14);
+
+    --transition: all 0.3s ease;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--soft-cream);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+input,
+textarea,
+select {
+    outline: none;
+}
+
+/* 3. TYPOGRAPHY */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--burgundy);
+}
+
+.heading-xl {
+    font-size: clamp(36px, 5vw, 68px);
+}
+
+.heading-lg {
+    font-size: clamp(30px, 4vw, 46px);
+}
+
+.heading-md {
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.heading-sm {
+    font-size: 22px;
+}
+
+.text-muted {
+    color: var(--text-secondary);
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.text-burgundy {
+    color: var(--burgundy);
+}
+
+/* 4. PAGE LAYOUT */
+
+.anekya-container {
+    width: min(92%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-cream {
+    background: var(--cream);
+}
+
+.section-white {
+    background: var(--soft-cream);
+}
+
+.section-burgundy {
+    background: var(--burgundy);
+    color: var(--cream);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 500;
+    color: var(--burgundy);
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+/* 5. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 26px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--deep-wine);
+    border-color: var(--deep-wine);
+}
+
+.btn-secondary {
+    background: var(--cream);
+    color: var(--burgundy);
+    border-color: var(--cream);
+}
+
+.btn-secondary:hover {
+    background: var(--warm-cream);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+.btn-outline:hover {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+.btn-gold:hover {
+    background: #9E713F;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* 6. FORM ELEMENTS */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--white);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(100, 29, 37, 0.08);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* 7. CARDS */
+
+.luxury-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-small);
+    transition: var(--transition);
+}
+
+.luxury-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.category-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.category-card img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-4px);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.product-price-old {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.product-price {
+    color: var(--burgundy);
+    font-weight: 700;
+    font-size: 19px;
+}
+
+/* 8. BADGES */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 30px;
+}
+
+.badge-success {
+    background: #E3F1E7;
+    color: var(--success);
+}
+
+.badge-danger {
+    background: #FBE7E7;
+    color: var(--danger);
+}
+
+.badge-warning {
+    background: #F8EEDC;
+    color: var(--warning);
+}
+
+.badge-burgundy {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+/* 9. HEADER */
+
+.site-header {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.announcement-bar {
+    background: var(--deep-wine);
+    color: var(--cream);
+    text-align: center;
+    padding: 7px 12px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.main-header {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand-logo {
+    display: block;
+    width: 210px;
+    height: 105px;
+    max-height: none;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.desktop-navigation {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-link {
+    color: var(--text-primary);
+    font-size: 15px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--burgundy);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 1px;
+    background: var(--burgundy);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-icon {
+    background: transparent;
+    border: none;
+    color: var(--burgundy);
+    font-size: 23px;
+}
+
+.mobile-menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--burgundy);
+    font-size: 26px;
+}
+
+.mobile-navigation {
+    display: none;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    padding: 18px 4%;
+}
+
+.mobile-navigation.active {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* 10. FOOTER */
+
+.site-footer {
+    background: var(--cream);
+    color: var(--text-primary);
+}
+
+.newsletter-section {
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 35px 0;
+}
+
+.newsletter-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid var(--cream);
+    background: var(--soft-cream);
+    border-radius: 30px;
+    color: var(--text-primary);
+}
+
+.footer-main {
+    padding: 45px 0;
+}
+
+.footer-heading {
+    color: var(--burgundy);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--burgundy);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* 11. MODALS */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 12, 15, 0.65);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    width: min(100%, 480px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: var(--soft-cream);
+    border-radius: 12px;
+    box-shadow: var(--shadow-large);
+}
+
+/* 12. NOTIFICATIONS */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    max-width: 350px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    background: var(--burgundy);
+    color: var(--white);
+    box-shadow: var(--shadow-medium);
+}
+
+.toast.success {
+    background: var(--success);
+}
+
+.toast.error {
+    background: var(--danger);
+}
+
+/* 13. LOADING */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--soft-cream);
+}
+
+.loading-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid var(--border);
+    border-top-color: var(--burgundy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 14. UTILITIES */
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* 15. ACCESSIBILITY */
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   ANEKYA TYPOGRAPHY UTILITIES
+===================================== */
+
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+/* =========================================================
+   ANEKYA — COMMON HEADER & FOOTER
+   Burgundy | Cream | Antique Gold
+   Responsive: Desktop, Tablet and Mobile
+   ========================================================= */
+
+:root {
+    --anekya-burgundy: #641D25;
+    --anekya-deep-wine: #40151A;
+    --anekya-cream: #F9EBDD;
+    --anekya-soft-cream: #FFF9F2;
+    --anekya-gold: #B88A55;
+    --anekya-text: #40151A;
+}
+
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 29px;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    opacity: 0.8;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.anekya-global-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background: var(--anekya-cream);
+    border-bottom: 1px solid rgba(100, 29, 37, 0.09);
+}
+
+.anekya-global-header-inner {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100px;
+    margin: 0 auto;
+    padding: 4px clamp(18px, 3vw, 45px);
+    display: grid;
+    grid-template-columns: 195px minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* HEADER LOGO */
+
+.anekya-global-logo {
+    width: 190px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+}
+
+.anekya-global-logo img {
+    display: block;
+    width: 190px;
+    height: 88px;
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* DESKTOP NAVIGATION */
+
+.anekya-global-desktop-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+    white-space: nowrap;
+}
+
+.anekya-global-desktop-nav a {
+    position: relative;
+    padding: 8px 0;
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.anekya-global-desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 0;
+    height: 1.5px;
+    background: var(--anekya-burgundy);
+    transition: width 0.25s ease;
+}
+
+.anekya-global-desktop-nav a:hover,
+.anekya-global-desktop-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-desktop-nav a:hover::after,
+.anekya-global-desktop-nav a.is-current::after {
+    width: 100%;
+}
+
+/* PROFILE AND CART ICONS */
+
+.anekya-global-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+}
+
+.anekya-global-icon {
+    position: relative;
+    width: 34px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--anekya-burgundy);
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.anekya-global-icon:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+}
+
+.anekya-global-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.anekya-global-cart-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--anekya-burgundy);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.anekya-global-cart-count[hidden] {
+    display: none !important;
+}
+
+/* MOBILE MENU BUTTON */
+
+.anekya-global-menu-button {
+    display: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--anekya-burgundy);
+    cursor: pointer;
+}
+
+.anekya-global-menu-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* MOBILE NAVIGATION */
+
+.anekya-global-mobile-nav {
+    display: none;
+    width: 100%;
+    padding: 7px 20px 15px;
+    flex-direction: column;
+    background: var(--anekya-cream);
+    border-top: 1px solid rgba(100, 29, 37, 0.12);
+}
+
+.anekya-global-mobile-nav a {
+    padding: 11px 4px;
+    border-bottom: 1px solid rgba(100, 29, 37, 0.10);
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.anekya-global-mobile-nav a:last-child {
+    border-bottom: 0;
+}
+
+.anekya-global-mobile-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-mobile-nav[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.anekya-global-footer {
+    width: 100%;
+    margin-top: 30px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+}
+
+/* FOOTER CONTENT */
+
+.anekya-global-footer-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px clamp(22px, 4vw, 55px) 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+/* FOOTER BRAND AND LOGO */
+
+.anekya-global-footer-brand {
+    max-width: 340px;
+}
+
+.anekya-global-footer-brand > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.anekya-global-footer-logo {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: 95px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.anekya-global-footer-tagline {
+    margin: 5px 0;
+    color: var(--anekya-cream);
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+}
+
+.anekya-global-footer-description {
+    max-width: 270px;
+    margin: 0;
+    color: rgba(249, 235, 221, 0.76);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER LINKS */
+
+.anekya-global-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.anekya-global-footer-column h3 {
+    margin: 5px 0;
+    color: var(--anekya-gold);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.anekya-global-footer-column a {
+    color: rgba(249, 235, 221, 0.86);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.anekya-global-footer-column a:hover {
+    color: var(--anekya-gold);
+}
+
+/* FOOTER COPYRIGHT */
+
+.anekya-global-footer-bottom {
+    min-height: 42px;
+    padding: 9px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(249, 235, 221, 0.16);
+}
+
+.anekya-global-footer-bottom p {
+    margin: 0;
+    color: rgba(249, 235, 221, 0.72);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .anekya-global-header-inner {
+        min-height: 88px;
+        grid-template-columns: 155px minmax(0, 1fr) 85px;
+        gap: 8px;
+        padding: 4px 16px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 150px;
+        height: 78px;
+    }
+
+    .anekya-global-desktop-nav {
+        gap: 9px;
+    }
+
+    .anekya-global-desktop-nav a {
+        font-size: 10px;
+    }
+
+    .anekya-global-actions {
+        gap: 9px;
+    }
+
+    .anekya-global-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 22px 24px 20px;
+        gap: 18px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 85px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .anekya-global-announcement {
+        min-height: 27px;
+        padding: 4px 6px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .anekya-global-header-inner {
+        min-height: 72px;
+        padding: 3px 14px;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 135px;
+        height: 66px;
+    }
+
+    .anekya-global-desktop-nav {
+        display: none;
+    }
+
+    .anekya-global-actions {
+        gap: 10px;
+    }
+
+    .anekya-global-icon {
+        width: 30px;
+        height: 34px;
+    }
+
+    .anekya-global-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .anekya-global-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .anekya-global-mobile-nav:not([hidden]) {
+        display: flex;
+    }
+
+    /* MOBILE FOOTER */
+
+    .anekya-global-footer {
+        margin-top: 25px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 20px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
+    }
+
+    .anekya-global-footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 82px;
+    }
+
+    .anekya-global-footer-tagline {
+        font-size: 17px;
+    }
+
+    .anekya-global-footer-description {
+        font-size: 12px;
+    }
+
+    .anekya-global-footer-column {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-column h3 {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .anekya-global-footer-column a {
+        font-size: 11px;
+    }
+
+    .anekya-global-footer-bottom {
+        min-height: 38px;
+        padding: 8px 12px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .anekya-global-footer-bottom p {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .anekya-global-header-inner {
+        min-height: 66px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 120px;
+        height: 60px;
+    }
+
+    .anekya-global-actions {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 18px 15px;
+        gap: 18px 12px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 170px;
+        height: 75px;
+    }
+}
+/* =========================================================
+   ANEKYA — ANNOUNCEMENT BAR
+   Matching the original Shop page appearance
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 37px;
+    box-sizing: border-box;
+    padding: 7px 14px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 9px;
+
+    background: #40151A;
+    color: #F9EBDD;
+
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    color: #F9EBDD;
+    opacity: 0.8;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .anekya-global-announcement {
+        min-height: 34px;
+        padding: 7px 8px;
+        gap: 5px;
+        font-size: 10px;
+    }
+}
+
+
+/* ==========================================
+   ANEKYA HOMEPAGE IMAGE CAROUSEL
+========================================== */
+
+.homepage-hero-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 550px;
+    height: min(75vh, 760px);
+    overflow: hidden;
+    background-color: #40151A;
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.6s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.homepage-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(30, 10, 13, 0.12),
+        rgba(30, 10, 13, 0.02)
+    );
+    pointer-events: none;
+}
+
+.homepage-hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 30px;
+}
+
+.homepage-explore-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 17px 30px;
+    background: #F9EBDD;
+    color: #641D25;
+    border: 1px solid rgba(255,255,255,.5);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.homepage-explore-button:hover {
+    background: #D8B98C;
+    transform: translateY(-2px);
+}
+
+.homepage-explore-button i {
+    width: 20px;
+    height: 20px;
+}
+
+.homepage-carousel-indicators {
+    position: absolute;
+    z-index: 3;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.homepage-carousel-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.55);
+    cursor: pointer;
+    transition: width .25s ease, background .25s ease;
+}
+
+.homepage-carousel-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #F9EBDD;
+}
+
+@media (max-width: 768px) {
+    .homepage-hero-carousel {
+        min-height: 430px;
+        height: 65vh;
+        max-height: 620px;
+    }
+
+    .homepage-explore-button {
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+
+    .homepage-carousel-indicators {
+        bottom: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .homepage-hero-carousel {
+        min-height: 360px;
+        height: 58vh;
+    }
+}
+
+
+/* ==========================================
+   ANEKYA HOMEPAGE HERO CAROUSEL
+========================================== */
+
+.homepage-hero-carousel {
+    position: relative;
+    width: 100%;
+    height: min(75vh, 760px);
+    min-height: 550px;
+    overflow: hidden;
+    background-color: #40151A;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Smooth crossfade between images */
+    transition: background-image 1.2s ease-in-out;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.homepage-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(30, 10, 13, 0.10),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.homepage-hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 0 75px 9%;
+}
+
+.homepage-explore-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 17px 30px;
+    background: #F9EBDD;
+    color: #641D25;
+    border: 1px solid rgba(255,255,255,.5);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.homepage-explore-button:hover {
+    background: #D8B98C;
+    transform: translateY(-2px);
+}
+
+.homepage-explore-button i {
+    width: 20px;
+    height: 20px;
+}
+
+.homepage-carousel-indicators {
+    position: absolute;
+    z-index: 3;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.homepage-carousel-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.55);
+    cursor: pointer;
+    transition: width .3s ease, background .3s ease;
+}
+
+.homepage-carousel-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #F9EBDD;
+}
+
+@media (max-width: 768px) {
+    .homepage-hero-carousel {
+        min-height: 430px;
+        height: 65vh;
+    }
+
+    .homepage-hero-content {
+        padding: 0 0 65px 7%;
+    }
+
+    .homepage-explore-button {
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .homepage-hero-carousel {
+        min-height: 360px;
+        height: 58vh;
+    }
+
+    .homepage-hero-content {
+        padding: 0 0 65px 6%;
+    }
+}
+
+.hero-image-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+}
+
+.hero-image-layer.visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   HOMEPAGE EXPLORE BUTTON - SIZE OVERRIDE
+========================================== */
+
+.homepage-explore-button {
+    min-width: 390px;
+    padding: 22px 35px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    gap: 45px;
+}
+
+.homepage-explore-button i {
+    width: 25px;
+    height: 25px;
+}
+
+@media (max-width: 480px) {
+    .homepage-explore-button {
+        min-width: 290px;
+        padding: 18px 24px;
+        font-size: 17px;
+        gap: 25px;
+    }
+}
+
+/* ==========================================
+   ANEKYA EXPLORE BUTTON - GOLDEN GLOW
+========================================== */
+
+.homepage-explore-button {
+    box-shadow:
+        0 0 10px rgba(216, 185, 140, 0.35),
+        0 0 22px rgba(216, 185, 140, 0.25),
+        0 5px 18px rgba(40, 10, 12, 0.15);
+
+    animation: anekyaButtonGlow 2.5s ease-in-out infinite;
+}
+
+.homepage-explore-button:hover {
+    box-shadow:
+        0 0 15px rgba(216, 185, 140, 0.75),
+        0 0 35px rgba(216, 185, 140, 0.55),
+        0 8px 25px rgba(40, 10, 12, 0.2);
+    animation: none;
+}
+
+@keyframes anekyaButtonGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(216, 185, 140, 0.3),
+            0 0 18px rgba(216, 185, 140, 0.2),
+            0 5px 18px rgba(40, 10, 12, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 16px rgba(216, 185, 140, 0.65),
+            0 0 32px rgba(216, 185, 140, 0.4),
+            0 5px 22px rgba(40, 10, 12, 0.16);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homepage-explore-button {
+        animation: none;
+    }
+}
+
+/* HOMEPAGE COLLECTION CARD IMAGES */
+
+.homepage-collection-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #641D25;
+}
+
+#exclusiveCollectionCard .homepage-collection-image {
+    background: #40151A;
+}
+
+.homepage-collection-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.homepage-collection-image img:not([hidden]) {
+    display: block;
+}
+
+.homepage-collection-image img[hidden] {
+    display: none;
+}
+
+.category-card:hover .homepage-collection-image img {
+    transform: scale(1.045);
+}
+
+.homepage-collection-image i[hidden] {
+    display: none;
+}
+
+
+/* HOMEPAGE BENEFITS - ELEGANT SEPARATORS */
+
+section[aria-label="Our shopping benefits"] .grid > div {
+    position: relative;
+    padding: 8px 16px;
+}
+
+/* Mobile: two columns with vertical and horizontal separators */
+@media (max-width: 767px) {
+    section[aria-label="Our shopping benefits"] .grid > div:nth-child(even) {
+        border-left: 1px solid rgba(100, 29, 37, 0.28);
+    }
+
+    section[aria-label="Our shopping benefits"] .grid > div:nth-child(n+3) {
+        border-top: 1px solid rgba(100, 29, 37, 0.28);
+        padding-top: 20px;
+    }
+}
+
+/* Desktop: four columns with vertical separators */
+@media (min-width: 768px) {
+    section[aria-label="Our shopping benefits"] .grid > div:not(:first-child) {
+        border-left: 1px solid rgba(100, 29, 37, 0.30);
+    }
+}
+
+
+/* =========================================================
+   ANEKYA — SIGNATURE LUXURY SHOP HERO
+   CSS-only decorative artwork | No external images
+========================================================= */
+
+.shop-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 590px;
+    padding: 75px 24px;
+    overflow: hidden;
+    box-sizing: border-box;
+    color: #FFF7ED;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 48%,
+            rgba(139, 61, 66, 0.55) 0%,
+            transparent 52%
+        ),
+        radial-gradient(
+            ellipse at 10% 100%,
+            rgba(184, 138, 85, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            #351116 0%,
+            #571D27 48%,
+            #40151A 100%
+        );
+
+    border-bottom: 1px solid rgba(216, 185, 140, 0.55);
+}
+
+/* Subtle background texture */
+.shop-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.22;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 232, 193, 0.55) 1px,
+            transparent 1.5px
+        );
+
+    background-size: 55px 55px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 30%,
+        black 80%,
+        transparent
+    );
+}
+
+/* Large ornamental gemstone halo */
+.shop-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+
+    width: min(430px, 70vw);
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(216, 185, 140, 0.30);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 14px rgba(216, 185, 140, 0.035),
+        0 0 0 30px rgba(216, 185, 140, 0.045),
+        0 0 0 54px rgba(216, 185, 140, 0.025),
+        inset 0 0 75px rgba(216, 185, 140, 0.09);
+
+    pointer-events: none;
+}
+
+/* Strictly constrain the content to the viewport */
+.shop-hero .anekya-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+
+    margin-inline: auto;
+    padding-inline: clamp(12px, 3vw, 40px);
+
+    box-sizing: border-box;
+}
+
+/* Main content */
+.shop-hero-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 850px;
+    margin-inline: auto;
+    padding: 25px 0;
+
+    box-sizing: border-box;
+}
+
+/* Small ornamental top detail */
+.shop-hero-content::before {
+    content: "✦";
+    display: block;
+    margin-bottom: 23px;
+
+    color: #D8B98C;
+    font-size: 29px;
+    line-height: 1;
+
+    text-shadow:
+        0 0 12px rgba(216, 185, 140, 0.65),
+        0 0 28px rgba(216, 185, 140, 0.30);
+}
+
+/* Eyebrow */
+.shop-hero .shop-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    color: #E2C394;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.shop-hero .shop-eyebrow::before,
+.shop-hero .shop-eyebrow::after {
+    content: "";
+    width: clamp(28px, 5vw, 65px);
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8B98C
+    );
+}
+
+.shop-hero .shop-eyebrow::after {
+    transform: rotate(180deg);
+}
+
+/* Main title */
+.shop-hero h1 {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 27px auto 18px;
+
+    color: #FFF5E9;
+    font-family: var(--font-heading);
+    font-size: clamp(43px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+
+    text-align: center;
+    overflow-wrap: break-word;
+
+    text-shadow:
+        0 4px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* Elegant divider below title */
+.shop-hero h1::after {
+    content: "";
+    display: block;
+
+    width: 105px;
+    height: 1px;
+
+    margin: 24px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8B98C,
+        transparent
+    );
+}
+
+/* Supporting text */
+.shop-hero p {
+    max-width: 540px;
+    margin: 0 auto;
+
+    color: rgba(255, 245, 233, 0.86);
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+}
+
+/* Premium CTA */
+.shop-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+
+    min-width: 245px;
+    min-height: 57px;
+
+    margin-top: 36px;
+    padding: 16px 30px;
+
+    border: 1px solid #E4C69A;
+    border-radius: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #F1D9B5,
+        #D8B98C
+    );
+
+    color: #40151A;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.18),
+        0 0 20px rgba(216, 185, 140, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.shop-hero-button:hover {
+    transform: translateY(-4px);
+
+    background: #FFF3E1;
+    color: #40151A;
+
+    box-shadow:
+        0 0 16px rgba(216, 185, 140, 0.65),
+        0 0 36px rgba(216, 185, 140, 0.35),
+        0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.shop-hero-button svg {
+    width: 19px;
+    height: 19px;
+    transition: transform 0.3s ease;
+}
+
+.shop-hero-button:hover svg {
+    transform: translateY(4px);
+}
+
+/* Bottom ornamental detail */
+.shop-hero-content::after {
+    content: "—  ANEKYA  —";
+    display: block;
+
+    margin-top: 34px;
+
+    color: rgba(216, 185, 140, 0.72);
+    font-family: var(--font-heading);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .shop-hero {
+        min-height: 530px;
+        padding: 65px 22px;
+    }
+
+    .shop-hero-content {
+        max-width: 700px;
+    }
+
+    .shop-hero h1 {
+        font-size: clamp(43px, 7vw, 65px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .shop-hero {
+        min-height: 510px;
+        padding: 55px 16px;
+    }
+
+    .shop-hero::after {
+        width: 270px;
+        box-shadow:
+            0 0 0 12px rgba(216, 185, 140, 0.035),
+            0 0 0 25px rgba(216, 185, 140, 0.045);
+    }
+
+    .shop-hero .anekya-container {
+        padding-inline: 5px;
+    }
+
+    .shop-hero-content {
+        padding: 20px 0;
+    }
+
+    .shop-hero-content::before {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .shop-hero .shop-eyebrow {
+        gap: 9px;
+        font-size: 9px;
+        letter-spacing: 2.8px;
+    }
+
+    .shop-hero .shop-eyebrow::before,
+    .shop-hero .shop-eyebrow::after {
+        width: 24px;
+    }
+
+    .shop-hero h1 {
+        max-width: 100%;
+        margin: 24px auto 16px;
+        font-size: clamp(37px, 10vw, 50px);
+        line-height: 1.16;
+        letter-spacing: -0.7px;
+    }
+
+    .shop-hero h1::after {
+        margin-top: 19px;
+    }
+
+    .shop-hero p {
+        max-width: 330px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .shop-hero-button {
+        min-width: 220px;
+        min-height: 53px;
+        margin-top: 29px;
+        padding: 14px 22px;
+        font-size: 13px;
+    }
+
+    .shop-hero-content::after {
+        margin-top: 28px;
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .shop-hero-button,
+    .shop-hero-button svg {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   ANEKYA — ROYAL HERITAGE SHOP HERO
+   Compact | Refined | No circles | No images
+========================================================= */
+
+.shop-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 440px;
+    padding: 55px 22px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    text-align: center;
+    color: #FFF6E9;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(126, 48, 54, 0.30),
+            transparent 65%
+        ),
+        linear-gradient(
+            115deg,
+            #351116 0%,
+            #501923 48%,
+            #3C141B 100%
+        );
+
+    border-bottom: 1px solid rgba(216, 185, 140, 0.65);
+}
+
+/* Fine heritage-inspired background detailing */
+.shop-hero::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    z-index: -1;
+
+    border: 1px solid rgba(216, 185, 140, 0.30);
+
+    pointer-events: none;
+}
+
+/* Remove the previous circular decoration */
+.shop-hero::after {
+    content: none;
+}
+
+/* Content */
+.shop-hero .anekya-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    padding-inline: 20px;
+
+    box-sizing: border-box;
+}
+
+.shop-hero-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 780px;
+
+    margin-inline: auto;
+    padding: 10px 0;
+
+    box-sizing: border-box;
+}
+
+/* Top ornamental emblem */
+.shop-hero-content::before {
+    content: "✧";
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #E2C394;
+    font-size: 27px;
+
+    text-shadow: 0 0 15px rgba(216, 185, 140, 0.35);
+}
+
+/* Eyebrow with elegant gold rules */
+.shop-hero .shop-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    color: #D8B98C;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.shop-hero .shop-eyebrow::before,
+.shop-hero .shop-eyebrow::after {
+    content: "";
+
+    width: 52px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8B98C
+    );
+}
+
+.shop-hero .shop-eyebrow::after {
+    transform: rotate(180deg);
+}
+
+/* Main heading */
+.shop-hero h1 {
+    max-width: 760px;
+    width: 100%;
+
+    margin: 20px auto 13px;
+
+    color: #FFF5E8;
+
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 500;
+
+    line-height: 1.14;
+    letter-spacing: -1px;
+
+    text-align: center;
+    overflow-wrap: break-word;
+
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.20);
+}
+
+/* Gold ornamental divider */
+.shop-hero h1::after {
+    content: "✦";
+    display: block;
+
+    position: relative;
+
+    width: 150px;
+    margin: 18px auto 0;
+
+    color: #D8B98C;
+    font-family: serif;
+    font-size: 13px;
+    line-height: 1;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #D8B98C 30%,
+        #D8B98C 70%,
+        transparent 100%
+    );
+
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Supporting description */
+.shop-hero p {
+    max-width: 530px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 246, 233, 0.84);
+
+    font-size: 15px;
+    line-height: 1.85;
+    letter-spacing: 0.25px;
+}
+
+/* Refined gold CTA */
+.shop-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    min-width: 235px;
+    min-height: 54px;
+
+    margin-top: 27px;
+    padding: 14px 29px;
+
+    border: 1px solid #D8B98C;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #E9D0A9,
+        #C9A875
+    );
+
+    color: #40151A;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.17),
+        0 0 18px rgba(216, 185, 140, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.shop-hero-button:hover {
+    transform: translateY(-3px);
+
+    background: #FFF1DC;
+    color: #40151A;
+
+    box-shadow:
+        0 0 15px rgba(216, 185, 140, 0.45),
+        0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.shop-hero-button svg {
+    width: 18px;
+    height: 18px;
+
+    transition: transform 0.3s ease;
+}
+
+.shop-hero-button:hover svg {
+    transform: translateY(4px);
+}
+
+/* Bottom brand signature */
+.shop-hero-content::after {
+    content: "A N E K Y A";
+
+    display: block;
+    margin-top: 23px;
+
+    color: rgba(216, 185, 140, 0.75);
+
+    font-family: var(--font-heading);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .shop-hero {
+        min-height: 410px;
+        padding: 48px 20px;
+    }
+
+    .shop-hero::before {
+        inset: 12px;
+    }
+
+    .shop-hero h1 {
+        font-size: clamp(40px, 6vw, 55px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .shop-hero {
+        min-height: 390px;
+        padding: 42px 17px;
+    }
+
+    .shop-hero::before {
+        inset: 9px;
+    }
+
+    .shop-hero .anekya-container {
+        padding-inline: 8px;
+    }
+
+    .shop-hero-content::before {
+        margin-bottom: 12px;
+        font-size: 24px;
+    }
+
+    .shop-hero .shop-eyebrow {
+        gap: 9px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .shop-hero .shop-eyebrow::before,
+    .shop-hero .shop-eyebrow::after {
+        width: 25px;
+    }
+
+    .shop-hero h1 {
+        margin-top: 19px;
+        font-size: clamp(35px, 9vw, 46px);
+        line-height: 1.16;
+    }
+
+    .shop-hero p {
+        max-width: 320px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .shop-hero-button {
+        min-width: 215px;
+        min-height: 51px;
+        margin-top: 24px;
+        padding: 13px 22px;
+        font-size: 12px;
+    }
+
+    .shop-hero-content::after {
+        margin-top: 20px;
+        font-size: 9px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .shop-hero-button,
+    .shop-hero-button svg {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   ANEKYA — COMPACT ROYAL ART DECO SHOP HERO
+   Final override
+===================================================== */
+
+.shop-hero {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 305px;
+    height: 305px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    text-align: center;
+    color: #FFF5E8;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 110%,
+            rgba(177, 105, 67, 0.24),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 8% 0%,
+            rgba(151, 78, 65, 0.24),
+            transparent 48%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            rgba(216, 185, 140, 0.025) 0px,
+            rgba(216, 185, 140, 0.025) 1px,
+            transparent 1px,
+            transparent 9px
+        ),
+        linear-gradient(
+            112deg,
+            #321015 0%,
+            #571B27 48%,
+            #3A111B 100%
+        );
+
+    border-bottom: 2px solid #B88A55;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 239, 210, 0.18),
+        inset 0 -12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Art Deco double frame */
+.shop-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    inset: 12px 18px;
+
+    border: 1px solid rgba(216, 185, 140, 0.42);
+
+    outline: 1px solid rgba(216, 185, 140, 0.14);
+    outline-offset: 4px;
+
+    pointer-events: none;
+}
+
+/* Decorative geometric corners — no circular shapes */
+.shop-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 170px;
+    height: 170px;
+
+    right: 8%;
+    top: 50%;
+
+    transform: translateY(-50%) rotate(45deg);
+
+    border: 1px solid rgba(216, 185, 140, 0.12);
+
+    background:
+        linear-gradient(
+            45deg,
+            transparent 49.7%,
+            rgba(216, 185, 140, 0.12) 50%,
+            transparent 50.3%
+        );
+
+    pointer-events: none;
+}
+
+/* Remove previous oversized decorative elements */
+.shop-hero-content::before,
+.shop-hero-content::after {
+    content: none;
+}
+
+/* Content positioning */
+.shop-hero .anekya-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 0 15px;
+
+    box-sizing: border-box;
+}
+
+.shop-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Eyebrow */
+.shop-hero .shop-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    color: #E0C18F;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.shop-hero .shop-eyebrow::before,
+.shop-hero .shop-eyebrow::after {
+    content: "";
+    display: block;
+
+    width: 37px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8B98C
+    );
+}
+
+.shop-hero .shop-eyebrow::after {
+    transform: rotate(180deg);
+}
+
+/* Main heading */
+.shop-hero h1 {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 13px auto 8px;
+
+    color: #FFF4E5;
+
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 4vw, 49px);
+    font-weight: 500;
+
+    line-height: 1.12;
+    letter-spacing: -0.7px;
+
+    text-align: center;
+    overflow-wrap: break-word;
+
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Description */
+.shop-hero p {
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 244, 229, 0.84);
+
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: 0.2px;
+}
+
+/* Button */
+.shop-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-width: 205px;
+    min-height: 43px;
+
+    margin-top: 17px;
+    padding: 10px 24px;
+
+    border: 1px solid #D8B98C;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #EBD5B2,
+        #C9A36D
+    );
+
+    color: #40151A;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.20),
+        0 0 12px rgba(216, 185, 140, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.shop-hero-button:hover {
+    transform: translateY(-2px);
+
+    background: #FFF0D9;
+
+    box-shadow:
+        0 0 18px rgba(216, 185, 140, 0.35),
+        0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.shop-hero-button svg {
+    width: 16px;
+    height: 16px;
+
+    transition: transform 0.3s ease;
+}
+
+.shop-hero-button:hover svg {
+    transform: translateY(3px);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .shop-hero {
+        min-height: 285px;
+        height: 285px;
+    }
+
+    .shop-hero::after {
+        right: 3%;
+        width: 125px;
+        height: 125px;
+    }
+
+    .shop-hero h1 {
+        font-size: clamp(34px, 5vw, 43px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .shop-hero {
+        min-height: 290px;
+        height: auto;
+
+        padding: 42px 15px;
+    }
+
+    .shop-hero::before {
+        inset: 10px;
+    }
+
+    .shop-hero::after {
+        width: 95px;
+        height: 95px;
+        right: -20px;
+        opacity: 0.6;
+    }
+
+    .shop-hero .shop-eyebrow {
+        gap: 8px;
+        font-size: 8px;
+        letter-spacing: 2.5px;
+    }
+
+    .shop-hero .shop-eyebrow::before,
+    .shop-hero .shop-eyebrow::after {
+        width: 23px;
+    }
+
+    .shop-hero h1 {
+        margin-top: 15px;
+        font-size: clamp(32px, 9vw, 40px);
+        line-height: 1.16;
+    }
+
+    .shop-hero p {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .shop-hero-button {
+        min-width: 190px;
+        min-height: 43px;
+        margin-top: 19px;
+        font-size: 11px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .shop-hero-button,
+    .shop-hero-button svg {
+        transition: none;
+    }
+}
+
+/* OPTION 3 — VELVET LUXURY BACKGROUND */
+
+.shop-hero {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(190, 125, 103, 0.22),
+            transparent 52%
+        ),
+        linear-gradient(
+            112deg,
+            transparent 15%,
+            rgba(255, 220, 190, 0.045) 31%,
+            transparent 44%,
+            rgba(0, 0, 0, 0.15) 58%,
+            transparent 72%
+        ),
+        linear-gradient(
+            165deg,
+            #321015 0%,
+            #5A1B28 35%,
+            #722B36 58%,
+            #43131F 100%
+        );
+}
+
+/* Soft flowing velvet highlight */
+.shop-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    width: auto;
+    height: auto;
+
+    transform: none;
+
+    border: 0;
+    outline: 0;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 20%,
+            rgba(235, 204, 168, 0.055) 42%,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(216, 185, 140, 0.10),
+            transparent 42%
+        );
+
+    pointer-events: none;
+}
+
+.shop-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =====================================================
+   ANEKYA — HOMEPAGE CAROUSEL IMAGE DISPLAY FIX
+   Prevents image cropping while preserving proportions
+===================================================== */
+
+/* Carousel container */
+.homepage-hero-carousel {
+    background-color: #40151A;
+    overflow: hidden;
+}
+
+/* Actual rotating image layers */
+.hero-image-layer {
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Preserve the image during transitions */
+.hero-image-layer.visible {
+    opacity: 1;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .homepage-hero-carousel {
+        background-color: #40151A;
+    }
+
+    .hero-image-layer {
+        background-size: contain;
+        background-position: center center;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .homepage-hero-carousel {
+        background-color: #40151A;
+    }
+
+    .hero-image-layer {
+        background-size: contain;
+        background-position: center center;
+    }
+}
+
+/* =========================================
+   ANEKYA HERO CAROUSEL SIDE ARROWS
+========================================= */
+
+.homepage-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 48px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(249, 235, 221, 0.92);
+    color: #641D25;
+
+    border: 1px solid rgba(100, 29, 37, 0.15);
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        width 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.homepage-carousel-arrow:hover {
+    background: #641D25;
+    color: #F9EBDD;
+    width: 55px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.homepage-carousel-arrow:focus-visible {
+    outline: 3px solid #D8B98C;
+    outline-offset: 3px;
+}
+
+.homepage-carousel-arrow i {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.homepage-carousel-previous {
+    left: 22px;
+}
+
+.homepage-carousel-next {
+    right: 22px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .homepage-carousel-arrow {
+        width: 40px;
+        height: 78px;
+    }
+
+    .homepage-carousel-previous {
+        left: 12px;
+    }
+
+    .homepage-carousel-next {
+        right: 12px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .homepage-carousel-arrow {
+        width: 32px;
+        height: 64px;
+        border-radius: 4px;
+    }
+
+    .homepage-carousel-arrow i {
+        width: 20px;
+        height: 20px;
+    }
+
+    .homepage-carousel-previous {
+        left: 7px;
+    }
+
+    .homepage-carousel-next {
+        right: 7px;
+    }
+}
+
+/* =========================================
+   ANEKYA HERO - COMPACT EXPLORE BUTTON
+========================================= */
+
+.homepage-hero-content {
+    position: absolute;
+    left: 19%;
+    bottom: 15%;
+    padding: 0;
+    z-index: 4;
+}
+
+.homepage-explore-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: auto;
+    min-width: 0;
+
+    padding: 13px 23px;
+
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 600;
+
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.homepage-explore-button i {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .homepage-hero-content {
+        left: 5%;
+        bottom: 10%;
+    }
+
+    .homepage-explore-button {
+        padding: 11px 18px;
+        font-size: 13px;
+        gap: 11px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .homepage-hero-content {
+        left: 5%;
+        bottom: 9%;
+    }
+
+    .homepage-explore-button {
+        padding: 10px 15px;
+        font-size: 12px;
+        gap: 9px;
+    }
+
+    .homepage-explore-button i {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Pure white collection headings */
+.collection-type-label,
+.collection-card h2,
+.collection-card h3,
+.collection-title {
+    color: #FFFFFF !important;
+}

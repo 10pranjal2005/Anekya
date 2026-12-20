@@ -1,0 +1,161 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641D25">
+  <title>Replacement Requests | ANEKYA Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+    <main class="dashboard-main returns-admin-main">
+      <header class="returns-admin-header">
+        <div>
+          <p class="returns-eyebrow">CUSTOMER SERVICE</p>
+          <h1>Replacement Requests</h1>
+          <p>Review and manage customer replacement requests.</p>
+        </div>
+        <span class="returns-live-indicator">
+          <span></span> Live updates
+        </span>
+      </header>
+
+      <section class="returns-stats" aria-label="Request statistics">
+        <article class="returns-stat-card">
+          <span>Total Requests</span>
+          <strong id="totalRequests">0</strong>
+        </article>
+        <article class="returns-stat-card">
+          <span>Pending Review</span>
+          <strong id="pendingRequests">0</strong>
+        </article>
+        <article class="returns-stat-card">
+          <span>Approved</span>
+          <strong id="approvedRequests">0</strong>
+        </article>
+        <article class="returns-stat-card">
+          <span>Completed</span>
+          <strong id="completedRequests">0</strong>
+        </article>
+      </section>
+
+      <section class="returns-toolbar">
+        <div class="returns-search">
+          <label for="requestSearch">Search requests</label>
+          <input id="requestSearch" type="search"
+            placeholder="Order number, customer name or email">
+        </div>
+
+        <div class="returns-filter">
+          <label for="statusFilter">Filter by status</label>
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Replacement Processing">Replacement Processing</option>
+            <option value="Replacement Shipped">Replacement Shipped</option>
+            <option value="Replacement Completed">Replacement Completed</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="returns-table-card">
+        <div class="returns-table-heading">
+          <h2>All Requests</h2>
+          <span id="requestCountLabel">0 requests</span>
+        </div>
+
+        <div class="returns-table-wrap">
+          <table class="returns-table">
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Reason</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody">
+              <tr>
+                <td colspan="6" class="returns-empty-cell">Loading requests...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="returns-feedback" id="pageFeedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="returns-modal-backdrop" id="requestModal" hidden>
+    <section class="returns-modal" role="dialog"
+      aria-modal="true" aria-labelledby="modalTitle">
+      <div class="returns-modal-header">
+        <div>
+          <p class="returns-eyebrow">REQUEST DETAILS</p>
+          <h2 id="modalTitle">Replacement Request</h2>
+        </div>
+        <button type="button" class="returns-modal-close"
+          id="closeModalButton" aria-label="Close dialog">Ã—</button>
+      </div>
+
+      <div id="requestDetails" class="returns-request-details"></div>
+
+      <form id="requestUpdateForm">
+        <label for="requestStatus">Update request status</label>
+        <select id="requestStatus" required>
+          <option value="Submitted">Submitted</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Replacement Processing">Replacement Processing</option>
+          <option value="Replacement Shipped">Replacement Shipped</option>
+          <option value="Replacement Completed">Replacement Completed</option>
+        </select>
+
+        <label for="adminNote">Admin note for customer</label>
+        <textarea id="adminNote" rows="4" maxlength="1000"
+          placeholder="Write an update for the customer..."></textarea>
+
+        <p class="returns-feedback" id="modalFeedback"
+          role="status" aria-live="polite"></p>
+
+        <button class="returns-save-button" id="saveRequestButton" type="submit">
+          Save Changes
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="../js/admin/returns.js"></script>
+</body>
+</html>

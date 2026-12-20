@@ -1,0 +1,273 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Manage the ANEKYA homepage.">
+    <title>Homepage Management | ANEKYA Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+<div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">STORE PRESENTATION</p>
+                <h1>Homepage Management</h1>
+                <p class="muted">
+                    Manage your homepage carousel, collection cards and announcement.
+                </p>
+            </div>
+
+            <div class="admin-identity">
+                <span class="status-dot"></span>
+                <span id="adminEmail">Checking account...</span>
+            </div>
+        </header>
+
+        <!-- HERO CAROUSEL AND COLLECTION CARDS -->
+        <form id="homepageForm">
+
+            <section class="product-list-section homepage-admin-section">
+
+                <div class="product-toolbar">
+                    <div>
+                        <h2>Hero Image Carousel</h2>
+                        <p class="muted">
+                            Add up to five images. They will rotate automatically
+                            on the public homepage.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="homepage-slides-grid">
+
+                    <div class="form-field">
+                        <label for="heroImage1">Slide 1 Image URL</label>
+                        <input type="url" id="heroImage1"
+                               placeholder="https://example.com/image1.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="heroImage2">Slide 2 Image URL</label>
+                        <input type="url" id="heroImage2"
+                               placeholder="https://example.com/image2.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="heroImage3">Slide 3 Image URL</label>
+                        <input type="url" id="heroImage3"
+                               placeholder="https://example.com/image3.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="heroImage4">Slide 4 Image URL</label>
+                        <input type="url" id="heroImage4"
+                               placeholder="https://example.com/image4.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="heroImage5">Slide 5 Image URL</label>
+                        <input type="url" id="heroImage5"
+                               placeholder="https://example.com/image5.jpg">
+                    </div>
+
+                </div>
+
+                <div class="homepage-slides-preview">
+                    <h3>Carousel Image Previews</h3>
+
+                    <div class="homepage-preview-grid">
+                        <img id="heroPreview1" alt="Carousel slide 1 preview" hidden>
+                        <img id="heroPreview2" alt="Carousel slide 2 preview" hidden>
+                        <img id="heroPreview3" alt="Carousel slide 3 preview" hidden>
+                        <img id="heroPreview4" alt="Carousel slide 4 preview" hidden>
+                        <img id="heroPreview5" alt="Carousel slide 5 preview" hidden>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- JEWELLERIES CARD -->
+            <section class="product-list-section homepage-admin-section">
+
+                <div class="product-toolbar">
+                    <div>
+                        <h2>Our Collection â€“ Jewelleries</h2>
+                        <p class="muted">
+                            Manage the first card displayed in the homepage collection section.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-field full-width">
+                        <label for="jewelleryCardTitle">Card Title</label>
+                        <input type="text" id="jewelleryCardTitle"
+                               maxlength="80" required>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="jewelleryCardImage">Card Image URL</label>
+                        <input type="url" id="jewelleryCardImage"
+                               placeholder="https://example.com/jewellery.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="jewelleryCardButton">Button Text</label>
+                        <input type="text" id="jewelleryCardButton"
+                               maxlength="40" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="jewelleryCardLink">Destination Link</label>
+                        <input type="text" id="jewelleryCardLink"
+                               placeholder="shop.html" required>
+                    </div>
+
+                </div>
+
+                <div class="homepage-slides-preview">
+                    <h3>Jewelleries Card Preview</h3>
+                    <div class="homepage-preview-grid">
+                        <img id="jewelleryCardPreview"
+                             alt="Jewelleries card preview" hidden>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- EXCLUSIVE COLLECTION CARD -->
+            <section class="product-list-section homepage-admin-section">
+
+                <div class="product-toolbar">
+                    <div>
+                        <h2>Our Collection â€“ Exclusive Collection</h2>
+                        <p class="muted">
+                            Manage the second card displayed in the homepage collection section.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-field full-width">
+                        <label for="exclusiveCardTitle">Card Title</label>
+                        <input type="text" id="exclusiveCardTitle"
+                               maxlength="80" required>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="exclusiveCardImage">Card Image URL</label>
+                        <input type="url" id="exclusiveCardImage"
+                               placeholder="https://example.com/exclusive.jpg">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="exclusiveCardButton">Button Text</label>
+                        <input type="text" id="exclusiveCardButton"
+                               maxlength="40" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="exclusiveCardLink">Destination Link</label>
+                        <input type="text" id="exclusiveCardLink"
+                               placeholder="exclusive-collection.html" required>
+                    </div>
+
+                </div>
+
+                <div class="homepage-slides-preview">
+                    <h3>Exclusive Collection Card Preview</h3>
+                    <div class="homepage-preview-grid">
+                        <img id="exclusiveCardPreview"
+                             alt="Exclusive Collection card preview" hidden>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="product-list-section homepage-admin-section">
+                <p id="homepageMessage" class="form-message"
+                   role="status" aria-live="polite"></p>
+
+                <div class="modal-actions">
+                    <button type="submit" id="saveHomepageButton"
+                            class="primary-button">
+                        Save Homepage Settings
+                    </button>
+                </div>
+            </section>
+
+        </form>
+
+        <!-- ANNOUNCEMENT BAR -->
+        <section class="product-list-section homepage-admin-section">
+
+            <div class="product-toolbar">
+                <div>
+                    <h2>Announcement Bar</h2>
+                    <p class="muted">
+                        Control the announcement displayed above the website header.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="announcementText">Announcement Text</label>
+                <input type="text" id="announcementText"
+                       maxlength="180"
+                       placeholder="Free Shipping Across India | COD Available">
+            </div>
+
+            <label class="homepage-toggle">
+                <input type="checkbox" id="showAnnouncement">
+                <span>Show announcement bar on the public website</span>
+            </label>
+
+            <p id="announcementMessage" class="form-message"
+               role="status" aria-live="polite"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="saveAnnouncementButton"
+                        class="primary-button">
+                    Save Announcement
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="../js/admin/homepage.js"></script>
+</body>
+</html>

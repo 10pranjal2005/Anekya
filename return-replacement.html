@@ -1,0 +1,314 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <title>Returns &amp; Replacements | ANEKYA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/return-replacement.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+    <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+<main class="rr-main">
+
+    <section class="rr-hero">
+        <p class="rr-eyebrow">ANEKYA CUSTOMER CARE</p>
+        <h1>Returns &amp; Replacements</h1>
+        <p>We want every ANEKYA experience to be special. Please review our policies and replacement eligibility below.</p>
+    </section>
+
+    <section class="rr-policy-grid">
+
+        <article class="rr-policy-card no-return">
+            <div class="rr-policy-icon"><i data-lucide="ban"></i></div>
+            <span class="rr-policy-tag">RETURN POLICY</span>
+            <h2>No Returns Once Delivered</h2>
+            <p>Products cannot be returned once an order has been marked as delivered. Customers cannot submit return requests.</p>
+        </article>
+
+        <article class="rr-policy-card replacement-policy">
+            <div class="rr-policy-icon"><i data-lucide="refresh-ccw"></i></div>
+            <span class="rr-policy-tag">REPLACEMENT POLICY</span>
+            <h2>32-Hour Replacement Window</h2>
+            <p>Replacement requests must be submitted within 32 hours from the time an order is marked as delivered.</p>
+        </article>
+
+    </section>
+
+    <section class="rr-information">
+        <i data-lucide="info"></i>
+        <p>Only delivered orders within the 32-hour eligibility period appear below. Once the deadline passes, an order is automatically removed from the applicable orders list.</p>
+    </section>
+
+    <section class="rr-orders-section">
+        <div class="rr-section-heading">
+            <div>
+                <p class="rr-eyebrow">YOUR ELIGIBLE PURCHASES</p>
+                <h2>Applicable Orders for Replacement</h2>
+                <p>Choose an eligible order to submit a replacement request.</p>
+            </div>
+            <span class="rr-count" id="eligibleCount">0 Eligible</span>
+        </div>
+
+        <div id="ordersLoading" class="rr-state">
+            <span class="rr-spinner"></span>
+            <p>Checking your replacement eligibility...</p>
+        </div>
+
+        <div id="ordersError" class="rr-state rr-error" role="alert" hidden>
+            <p id="ordersErrorMessage">Unable to load eligible orders.</p>
+            <button type="button" id="retryButton">Try Again</button>
+        </div>
+
+        <div id="ordersEmpty" class="rr-empty" hidden>
+            <i data-lucide="package-check"></i>
+            <h3>No Applicable Orders</h3>
+            <p>There are currently no delivered orders within the 32-hour replacement window.</p>
+            <a href="my-profile.html">View Order History</a>
+        </div>
+
+        <div id="eligibleOrders" class="rr-orders-list"></div>
+    </section>
+
+    <section class="rr-requests-section">
+        <p class="rr-eyebrow">REQUEST HISTORY</p>
+        <h2>Your Replacement Requests</h2>
+        <div id="requestsLoading" class="rr-state">Loading your requests...</div>
+        <div id="requestsEmpty" class="rr-empty" hidden>
+            <p>You haven't submitted any replacement requests.</p>
+        </div>
+        <div id="requestsList" class="rr-requests-list"></div>
+    </section>
+
+</main>
+
+<!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- REPLACEMENT REQUEST MODAL -->
+
+<div class="rr-modal" id="replacementModal" hidden>
+    <div class="rr-modal-backdrop" data-close-replacement></div>
+
+    <section class="rr-modal-panel" role="dialog" aria-modal="true" aria-labelledby="replacementModalTitle" tabindex="-1">
+
+        <div class="rr-modal-heading">
+            <div>
+                <p class="rr-eyebrow">CUSTOMER REQUEST</p>
+                <h2 id="replacementModalTitle">Request Replacement</h2>
+            </div>
+            <button type="button" id="closeReplacementModal" aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div id="selectedOrderSummary" class="rr-selected-order"></div>
+
+        <form id="replacementForm">
+
+            <label for="replacementReason">Reason for Replacement *</label>
+            <select id="replacementReason" required>
+                <option value="">Select a reason</option>
+                <option value="Damaged product">Product received damaged</option>
+                <option value="Wrong product">Wrong product received</option>
+                <option value="Defective product">Product has a defect</option>
+                <option value="Missing parts">Missing parts or components</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="replacementDescription">Describe the issue *</label>
+            <textarea id="replacementDescription" rows="4" maxlength="1000" required placeholder="Please explain why you are requesting a replacement..."></textarea>
+
+            <p id="replacementError" class="rr-form-error" role="alert" hidden></p>
+
+            <div class="rr-form-actions">
+                <button type="button" class="rr-cancel-button" id="cancelReplacement">Cancel</button>
+                <button type="submit" class="rr-submit-button" id="submitReplacement">Submit Request</button>
+            </div>
+        </form>
+
+    </section>
+</div>
+
+<script type="module" src="js/return-replacement.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

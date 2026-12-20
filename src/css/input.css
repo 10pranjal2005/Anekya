@@ -1,0 +1,205 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================
+   ANEKYA GLOBAL DESIGN SYSTEM
+===================================== */
+
+:root {
+  --burgundy: #641D25;
+  --deep-wine: #40151A;
+  --cream: #F9EBDD;
+  --soft-cream: #FFF9F2;
+  --gold: #B88A55;
+  --light-gold: #D8B98C;
+
+  --text-primary: #321C1D;
+  --text-muted: #806B67;
+  --border: #E8D8C9;
+
+  --success: #397A58;
+  --danger: #B33A3A;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--soft-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =====================================
+   REUSABLE COMPONENTS
+===================================== */
+
+@layer components {
+
+  .anekya-container {
+    width: min(92%, 1440px);
+    margin-inline: auto;
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
+
+  .section-heading {
+    font-family: var(--font-heading);
+    color: var(--burgundy);
+    font-size: clamp(28px, 4vw, 42px);
+    text-align: center;
+  }
+
+  .section-subheading {
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 13px 28px;
+    border: 1px solid var(--burgundy);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--deep-wine);
+    border-color: var(--deep-wine);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    color: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: var(--burgundy);
+    color: var(--cream);
+  }
+
+  .luxury-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(64, 21, 26, 0.05);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+  }
+
+  .luxury-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(64, 21, 26, 0.12);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 4px;
+    outline: none;
+    color: var(--text-primary);
+  }
+
+  .form-input:focus {
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(100, 29, 37, 0.08);
+  }
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burgundy);
+  border-radius: 10px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-block: 48px;
+  }
+
+  .anekya-container {
+    width: 92%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

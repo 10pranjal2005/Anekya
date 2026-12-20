@@ -1,0 +1,479 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <title>My Profile | ANEKYA</title>
+    <meta name="description" content="View your ANEKYA orders, payment details and delivery progress.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/my-profile.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+
+        <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+    <main class="profile-main">
+
+        <section class="profile-welcome">
+    <div>
+        <p class="eyebrow">YOUR ANEKYA ACCOUNT</p>
+
+        <h1>My Profile</h1>
+
+        <p class="welcome-description">
+            Welcome back, <strong id="customerName">Customer</strong>.
+            Your orders and their journeys, all in one place.
+        </p>
+
+        <!-- Logout Button -->
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button">
+
+            <i data-lucide="log-out" aria-hidden="true"></i>
+            Logout
+
+        </button>
+    </div>
+
+    <div class="welcome-decoration" aria-hidden="true">
+        <i data-lucide="gem"></i>
+    </div>
+</section>
+
+
+        <section class="profile-summary" aria-label="Order summary">
+            <article class="summary-card">
+                <span class="summary-icon"><i data-lucide="package"></i></span>
+                <div>
+                    <p>Total Orders</p>
+                    <strong id="totalOrders">â€”</strong>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-icon"><i data-lucide="truck"></i></span>
+                <div>
+                    <p>In Progress</p>
+                    <strong id="activeOrders">â€”</strong>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-icon"><i data-lucide="check-circle"></i></span>
+                <div>
+                    <p>Delivered</p>
+                    <strong id="deliveredOrders">â€”</strong>
+                </div>
+            </article>
+        </section>
+
+
+<!-- ==========================================
+     CUSTOMER DELIVERY ADDRESSES
+========================================== -->
+
+<section class="addresses-section" id="addressesSection">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR DELIVERY DETAILS</p>
+            <h2>My Addresses</h2>
+            <p>Manage your saved delivery locations.</p>
+        </div>
+
+        <button type="button" class="primary-button" id="addAddressButton">
+            <i data-lucide="plus"></i>
+            Add New Address
+        </button>
+    </div>
+
+    <div id="addressMessage" class="address-message" role="status" hidden></div>
+
+    <div id="addressesLoading" class="state-panel">
+        Loading saved addresses...
+    </div>
+
+    <div id="addressesEmpty" class="empty-orders" hidden>
+        <div class="empty-icon">
+            <i data-lucide="map-pin"></i>
+        </div>
+        <h3>No saved addresses yet.</h3>
+        <p>Add a delivery address with its Google Maps location to make checkout easier.</p>
+        <button type="button" class="primary-button" id="addFirstAddressButton">
+            Add Your First Address
+        </button>
+    </div>
+
+    <div id="addressesList" class="addresses-list"></div>
+
+</section>
+
+
+<!-- ==========================================
+     ADD / EDIT ADDRESS MODAL
+========================================== -->
+
+<div class="order-modal" id="addressModal" hidden>
+
+    <div class="modal-backdrop" data-close-address-modal></div>
+
+    <section class="order-modal-panel address-modal-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="addressModalTitle"
+             tabindex="-1">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">DELIVERY INFORMATION</p>
+                <h2 id="addressModalTitle">Add New Address</h2>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeAddressModal"
+                    aria-label="Close address form">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="addressForm" class="address-form">
+
+            <input type="hidden" id="editingAddressId">
+
+            <label>
+                Full Name *
+                <input type="text" id="addressFullName"
+                       maxlength="100" required>
+            </label>
+
+            <div class="address-form-grid">
+                <label>
+                    Phone Number *
+                    <input type="tel" id="addressPhone"
+                           inputmode="numeric" maxlength="10"
+                           pattern="[6-9][0-9]{9}" required>
+                </label>
+
+                <label>
+                    WhatsApp Number *
+                    <input type="tel" id="addressWhatsApp"
+                           inputmode="numeric" maxlength="10"
+                           pattern="[6-9][0-9]{9}" required>
+                </label>
+            </div>
+
+            <label>
+                Address Line 1 *
+                <input type="text" id="addressLine1"
+                       maxlength="200" required>
+            </label>
+
+            <label>
+                Address Line 2
+                <input type="text" id="addressLine2"
+                       maxlength="200">
+            </label>
+
+            <div class="address-form-grid">
+                <label>
+                    City *
+                    <input type="text" id="addressCity"
+                           maxlength="80" required>
+                </label>
+
+                <label>
+                    State *
+                    <input type="text" id="addressState"
+                           maxlength="80" required>
+                </label>
+            </div>
+
+            <label>
+                Pincode *
+                <input type="text" id="addressPincode"
+                       inputmode="numeric" maxlength="6"
+                       pattern="[1-9][0-9]{5}" required>
+            </label>
+
+            <label>
+                Google Maps Location URL *
+                <input type="url" id="addressMapsLink"
+                       placeholder="https://maps.app.goo.gl/..."
+                       maxlength="1000" required>
+                <small>
+                    A Google Maps sharing link is mandatory.
+                    Ordinary website links are not accepted.
+                </small>
+            </label>
+
+            <label class="default-address-checkbox">
+                <input type="checkbox" id="addressIsDefault">
+                Set as my default delivery address
+            </label>
+
+            <p id="addressFormError" class="form-error" role="alert" hidden></p>
+
+            <div class="address-form-actions">
+                <button type="button" class="secondary-button"
+                        id="cancelAddressButton">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button"
+                        id="saveAddressButton">
+                    Save Address
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+</div>
+
+
+        <section class="orders-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR PURCHASES</p>
+                    <h2>Order History &amp; Tracking</h2>
+                    <p>Follow every order from confirmation to delivery.</p>
+                </div>
+
+                <a href="shop.html" class="continue-shopping">
+                    Continue Shopping <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div id="ordersLoading" class="state-panel">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Loading your orders...</p>
+            </div>
+
+            <div id="ordersError" class="state-panel error-panel" role="alert" hidden>
+                <i data-lucide="alert-circle"></i>
+                <p id="ordersErrorMessage">Unable to load your orders.</p>
+                <button id="retryOrdersButton" type="button" class="secondary-button">Try Again</button>
+            </div>
+
+            <div id="ordersEmpty" class="empty-orders" hidden>
+                <div class="empty-icon"><i data-lucide="shopping-bag"></i></div>
+                <h3>Your story with ANEKYA starts here.</h3>
+                <p>You haven't placed an order yet. Explore our collections and find something you love.</p>
+                <a href="shop.html" class="primary-button">Explore Collection</a>
+            </div>
+
+            <div id="ordersList" class="orders-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+
+    <!-- ORDER DETAILS MODAL -->
+    <div class="order-modal" id="orderModal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+
+        <section class="order-modal-panel"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="modalOrderTitle"
+                 tabindex="-1">
+
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">ORDER INFORMATION</p>
+                    <h2 id="modalOrderTitle">Order Details</h2>
+                </div>
+                <button type="button" class="modal-close" id="closeOrderModal" aria-label="Close order details">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="orderDetailsContent"></div>
+        </section>
+    </div>
+
+    <script type="module" src="js/my-profile.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

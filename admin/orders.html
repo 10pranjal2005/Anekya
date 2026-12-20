@@ -1,0 +1,371 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Manage ANEKYA customer orders.">
+    <title>Order Management | ANEKYA</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">STORE MANAGEMENT</p>
+                <h1>Order Management</h1>
+                <p class="muted">
+                    Review customer orders, verify payments and manage deliveries.
+                </p>
+            </div>
+
+            <div class="admin-identity">
+                <span class="status-dot"></span>
+                <span id="adminEmail">Checking account...</span>
+            </div>
+        </header>
+
+
+        <section class="order-stats-grid" aria-label="Order statistics">
+
+            <article class="stat-card">
+                <span>Total Orders</span>
+                <strong id="totalOrdersCount">â€”</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Order Placed</span>
+                <strong id="placedOrdersCount">â€”</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Accepted</span>
+                <strong id="acceptedOrdersCount">â€”</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Shipped</span>
+                <strong id="shippedOrdersCount">â€”</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Delivered</span>
+                <strong id="deliveredOrdersCount">â€”</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Payment Pending</span>
+                <strong id="pendingPaymentsCount">â€”</strong>
+            </article>
+
+        </section>
+
+
+        <section class="order-list-section">
+
+            <div class="order-toolbar">
+                <div>
+                    <h2>All Orders</h2>
+                    <p class="muted">
+                        Orders update automatically when customers place them.
+                    </p>
+                </div>
+
+                <span class="live-indicator">
+                    <span></span> Live updates
+                </span>
+            </div>
+
+
+            <div class="order-filters">
+
+                <div class="order-search-field">
+                    <label for="orderSearch">Search orders</label>
+                    <input
+                        type="search"
+                        id="orderSearch"
+                        placeholder="Order number, customer, email or phone"
+                        autocomplete="off">
+                </div>
+
+                <div>
+                    <label for="orderStatusFilter">Order status</label>
+                    <select id="orderStatusFilter">
+                        <option value="all">All statuses</option>
+                        <option value="Order placed">Order placed</option>
+                        <option value="Order accepted">Order accepted</option>
+                        <option value="Order Shipped">Order Shipped</option>
+                        <option value="Order Delivered">Order Delivered</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="paymentFilter">Payment method</label>
+                    <select id="paymentFilter">
+                        <option value="all">All methods</option>
+                        <option value="UPI">UPI</option>
+                        <option value="COD">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="paymentStatusFilter">Payment status</label>
+                    <select id="paymentStatusFilter">
+                        <option value="all">All payment statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div id="ordersLoading" class="orders-message">
+                Loading orders...
+            </div>
+
+            <div id="ordersError" class="orders-message orders-error"
+                 role="alert" hidden></div>
+
+            <div class="orders-table-wrapper" id="ordersTableWrapper" hidden>
+
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Order</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Payment</th>
+                            <th scope="col">Order Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+
+                <div id="ordersEmpty" class="orders-empty" hidden>
+                    No orders match your search or filters.
+                </div>
+
+            </div>
+
+            <p id="ordersMessage" class="form-message"
+               role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ORDER DETAILS DIALOG -->
+
+<dialog
+    id="orderDetailsModal"
+    class="admin-modal order-details-modal"
+    aria-labelledby="orderModalTitle"
+    aria-describedby="orderModalDescription">
+
+    <div class="admin-modal-card">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">ORDER INFORMATION</p>
+                <h2 id="orderModalTitle">Order Details</h2>
+                <p id="orderModalDescription" class="muted">
+                    Review customer and order information.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="closeOrderModal"
+                class="modal-close"
+                aria-label="Close order details">
+                &times;
+            </button>
+        </div>
+
+
+        <section class="order-detail-section">
+            <h3>Customer Information</h3>
+
+            <div class="order-detail-grid">
+                <div>
+                    <span>Customer</span>
+                    <strong id="detailCustomerName">â€”</strong>
+                </div>
+
+                <div>
+                    <span>Email</span>
+                    <strong id="detailCustomerEmail">â€”</strong>
+                </div>
+
+                <div>
+                    <span>Phone</span>
+                    <strong id="detailCustomerPhone">â€”</strong>
+                </div>
+
+                <div>
+                    <span>WhatsApp</span>
+                    <strong id="detailCustomerWhatsApp">â€”</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="order-detail-section">
+            <h3>Delivery Address</h3>
+
+            <p id="detailDeliveryAddress" class="order-address">
+                â€”
+            </p>
+
+            <a id="detailMapsLink"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               hidden>
+                Open delivery location in Google Maps
+            </a>
+        </section>
+
+
+        <section class="order-detail-section">
+            <h3>Ordered Products</h3>
+
+            <div id="detailOrderItems" class="order-detail-items"></div>
+        </section>
+
+
+        <section class="order-detail-section">
+            <h3>Payment Summary</h3>
+
+            <div class="order-detail-grid">
+                <div>
+                    <span>Payment method</span>
+                    <strong id="detailPaymentMethod">â€”</strong>
+                </div>
+
+                <div>
+                    <span>Payment status</span>
+                    <strong id="detailPaymentStatus">â€”</strong>
+                </div>
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="detailSubtotal">â€”</strong>
+                </div>
+
+                <div>
+                    <span>COD charge</span>
+                    <strong id="detailCODCharge">â€”</strong>
+                </div>
+
+                <div>
+                    <span>Total payable</span>
+                    <strong id="detailTotal">â€”</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="order-detail-section">
+            <h3>Update Order Status</h3>
+
+            <div class="order-update-controls">
+                <div class="form-field">
+                    <label for="newOrderStatus">Order status</label>
+                    <select id="newOrderStatus">
+                        <option value="Order placed">Order placed</option>
+                        <option value="Order accepted">Order accepted</option>
+                        <option value="Order Shipped">Order Shipped</option>
+                        <option value="Order Delivered">Order Delivered</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    id="updateOrderStatusButton"
+                    class="primary-button">
+                    Update Status
+                </button>
+            </div>
+
+            <p class="order-payment-note">
+                Update the status only after the corresponding order action
+                has actually taken place.
+            </p>
+        </section>
+
+
+        <section class="order-detail-section">
+            <h3>Payment Verification</h3>
+
+            <div class="payment-verification-panel">
+                <div>
+                    <span>Current payment status</span>
+                    <strong id="detailPaymentVerificationStatus">â€”</strong>
+                </div>
+
+                <button
+                    type="button"
+                    id="markPaymentPaidButton"
+                    class="primary-button">
+                    Mark Payment as Paid
+                </button>
+            </div>
+
+            <p class="order-payment-note">
+                Only mark a payment as Paid after verifying the actual
+                transaction in ANEKYA's receiving UPI account or confirming
+                cash collection for a COD order.
+            </p>
+        </section>
+
+        <p id="orderModalMessage" class="form-message"
+           role="status" aria-live="polite"></p>
+
+    </div>
+
+</dialog>
+
+
+<script type="module" src="../js/admin/orders.js"></script>
+
+</body>
+</html>

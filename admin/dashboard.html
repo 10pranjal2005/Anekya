@@ -1,0 +1,112 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <title>Admin Dashboard | ANEKYA</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">STORE MANAGEMENT</p>
+                    <h1>Dashboard Overview</h1>
+                    <p class="muted">Welcome to your ANEKYA administration panel.</p>
+                </div>
+                <div class="admin-identity">
+                    <span class="status-dot"></span>
+                    <span id="adminEmail">Checking account...</span>
+                </div>
+            </header>
+
+            <section class="welcome-panel">
+                <p class="eyebrow">ANEKYA MANAGEMENT</p>
+                <h2>Elegance in every detail.</h2>
+                <p>Manage your jewellery store, products, orders and website content from one place.</p>
+            </section>
+
+            <section class="dashboard-section">
+                <h2>Store overview</h2>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span>Total Products</span>
+                        <strong id="productCount">â€”</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Total Categories</span>
+                        <strong id="categoryCount">â€”</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Total Orders</span>
+                        <strong id="orderCount">â€”</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span>Total Customers</span>
+                        <strong id="customerCount">â€”</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+    <h2>Management Modules</h2>
+
+    <div class="module-grid">
+
+        <article class="module-card">
+            <h3>Product & Collection Management</h3>
+            <p>Manage jewellery products, categories, exclusive collections, pricing and stock availability.</p>
+        </article>
+
+        <article class="module-card">
+            <h3>Order & Replacement Management</h3>
+            <p>Review customer orders, verify payments, track deliveries and process replacement requests.</p>
+        </article>
+
+        <article class="module-card">
+            <h3>Customer & Enquiry Management</h3>
+            <p>Review customer enquiries, respond to messages and manage customer interactions.</p>
+        </article>
+
+        <article class="module-card">
+            <h3>Website & Content Management</h3>
+            <p>Manage FAQs, website information, contact details and customer-facing store content.</p>
+        </article>
+
+    </div>
+</section>
+
+            <p id="dashboardMessage" class="form-message" role="status"></p>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin/admin-dashboard.js"></script>
+</body>
+</html>

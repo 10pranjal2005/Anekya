@@ -1,0 +1,262 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Manage ANEKYA exclusive collections.">
+    <title>Collections | ANEKYA Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">STORE CONFIGURATION</p>
+                <h1>Exclusive Collections</h1>
+                <p class="muted">
+                    Manage ANEKYA's curated jewellery collections.
+                </p>
+            </div>
+
+            <div class="admin-identity">
+                <span class="status-dot"></span>
+                <span id="adminEmail">Checking account...</span>
+            </div>
+        </header>
+
+
+        <section class="product-toolbar">
+            <div>
+                <h2>Collection Management</h2>
+                <p class="muted">
+                    Manage collection names, images and visibility.
+                </p>
+            </div>
+
+            <button type="button"
+                    id="addCollectionButton"
+                    class="primary-button">
+                + Add Collection
+            </button>
+        </section>
+
+
+        <section class="product-summary" aria-label="Collection statistics">
+
+            <article class="stat-card">
+                <span>Total Collections</span>
+                <strong id="totalCollections">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Active Collections</span>
+                <strong id="activeCollections">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Inactive Collections</span>
+                <strong id="inactiveCollections">0</strong>
+            </article>
+
+        </section>
+
+
+        <section class="product-list-section">
+
+            <div class="product-list-toolbar">
+
+                <input
+                    type="search"
+                    id="collectionSearch"
+                    placeholder="Search collections..."
+                    aria-label="Search collections"
+                >
+
+                <select id="collectionStatusFilter"
+                        aria-label="Filter collections">
+                    <option value="">All Collections</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+            </div>
+
+            <p id="collectionMessage"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <div id="collectionGrid" class="category-admin-grid">
+                <p class="muted">Loading collections...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- COLLECTION FORM MODAL -->
+
+<div id="collectionModal" class="admin-modal" hidden>
+
+    <div class="admin-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="collectionModalTitle">
+
+        <div class="modal-heading">
+
+            <div>
+                <p class="eyebrow">ANEKYA EXCLUSIVE COLLECTION</p>
+                <h2 id="collectionModalTitle">Add Collection</h2>
+            </div>
+
+            <button type="button"
+                    id="closeCollectionModal"
+                    class="modal-close"
+                    aria-label="Close collection form">
+                Ã—
+            </button>
+
+        </div>
+
+
+        <form id="collectionForm">
+
+            <input type="hidden" id="collectionId">
+
+            <div class="form-grid">
+
+                <div class="form-field full-width">
+                    <label for="collectionName">Collection Name *</label>
+                    <input
+                        id="collectionName"
+                        type="text"
+                        maxlength="80"
+                        placeholder="e.g. BEST SELLER"
+                        required
+                    >
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="collectionDescription">Description</label>
+                    <textarea
+                        id="collectionDescription"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Describe this collection..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="collectionImage">Collection Image URL</label>
+                    <input
+                        id="collectionImage"
+                        type="url"
+                        placeholder="https://example.com/collection.jpg"
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="collectionOrder">Display Order *</label>
+                    <input
+                        id="collectionOrder"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="collectionActive">Visibility</label>
+                    <select id="collectionActive">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="image-preview-wrapper">
+                <span>Collection Image Preview</span>
+
+                <img
+                    id="collectionImagePreview"
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                    alt="Collection image preview"
+                    hidden
+                >
+
+                <p id="collectionImagePlaceholder">
+                    Enter an image URL to preview.
+                </p>
+            </div>
+
+
+            <p id="collectionFormMessage"
+               class="form-message"
+               role="alert"
+               aria-live="assertive"></p>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="cancelCollectionButton"
+                        class="secondary-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        id="saveCollectionButton"
+                        class="primary-button">
+                    Save Collection
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script type="module" src="../js/admin/collections.js"></script>
+
+</body>
+</html>

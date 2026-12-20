@@ -1,0 +1,121 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641D25">
+  <title>FAQ Management | ANEKYA Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+    <main class="dashboard-main faq-admin-main">
+      <header class="faq-admin-header">
+        <div>
+          <p class="faq-admin-eyebrow">WEBSITE CONTENT</p>
+          <h1>FAQ Management</h1>
+          <p>Create and manage the questions displayed on the customer FAQ page.</p>
+        </div>
+        <span class="faq-admin-live"><span></span> Live updates</span>
+      </header>
+
+      <section class="faq-admin-stats">
+        <article>
+          <span>Total FAQs</span>
+          <strong id="faqTotal">0</strong>
+        </article>
+        <article>
+          <span>Active FAQs</span>
+          <strong id="faqActive">0</strong>
+        </article>
+        <article>
+          <span>Inactive FAQs</span>
+          <strong id="faqInactive">0</strong>
+        </article>
+      </section>
+
+      <section class="faq-admin-form-card">
+        <div class="faq-admin-form-heading">
+          <div>
+            <p class="faq-admin-eyebrow">CONTENT EDITOR</p>
+            <h2 id="faqFormTitle">Add a New FAQ</h2>
+          </div>
+          <button type="button" id="cancelFaqEdit" class="faq-cancel-button" hidden>
+            Cancel Editing
+          </button>
+        </div>
+
+        <form id="faqForm">
+          <label for="faqQuestion">Question *</label>
+          <input id="faqQuestion" type="text" maxlength="200"
+            placeholder="Enter the frequently asked question" required>
+
+          <label for="faqAnswer">Answer *</label>
+          <textarea id="faqAnswer" rows="5" maxlength="3000"
+            placeholder="Write the answer here..." required></textarea>
+
+          <div class="faq-form-row">
+            <div>
+              <label for="faqDisplayOrder">Display Order</label>
+              <input id="faqDisplayOrder" type="number" min="0" max="999"
+                value="0" required>
+            </div>
+            <label class="faq-active-control" for="faqIsActive">
+              <input id="faqIsActive" type="checkbox" checked>
+              Active â€” visible to customers
+            </label>
+          </div>
+
+          <p id="faqFormFeedback" class="faq-admin-feedback"
+            role="status" aria-live="polite"></p>
+
+          <button type="submit" id="saveFaqButton" class="faq-save-button">
+            Add FAQ
+          </button>
+        </form>
+      </section>
+
+      <section class="faq-admin-list-card">
+        <div class="faq-admin-list-heading">
+          <h2>Existing FAQs</h2>
+          <span id="faqCountLabel">0 FAQs</span>
+        </div>
+
+        <div id="adminFaqList" class="admin-faq-list">
+          <p class="faq-admin-empty">Loading FAQs...</p>
+        </div>
+
+        <p id="faqListFeedback" class="faq-admin-feedback"
+          role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../js/admin/faqs.js"></script>
+</body>
+</html>

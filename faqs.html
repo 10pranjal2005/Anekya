@@ -1,0 +1,260 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641D25">
+  <title>FAQs | ANEKYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/faqs.css">
+</head>
+<body>
+
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+      <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+  <main>
+    <section class="faq-hero">
+      <p class="faq-eyebrow">HERE TO HELP</p>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about shopping with ANEKYA.</p>
+    </section>
+
+    <section class="faq-content">
+      <div class="faq-section-heading">
+        <p class="faq-eyebrow">A LITTLE CLARITY</p>
+        <h2>How Can We Help You?</h2>
+      </div>
+
+      <div id="faqList" class="faq-list" aria-live="polite">
+        <p class="faq-loading">Loading frequently asked questions...</p>
+      </div>
+    </section>
+
+    <section class="faq-contact-section">
+      <div class="faq-contact-heading">
+        <p class="faq-eyebrow">STILL HAVE QUESTIONS?</p>
+        <h2>We're Just a Message Away</h2>
+        <p>Choose your preferred way to connect with ANEKYA.</p>
+      </div>
+
+      <div class="faq-contact-cards">
+        <article class="faq-contact-card">
+          <span class="faq-contact-icon instagram-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <h3>Instagram</h3>
+          <p>Explore our collections and connect with us.</p>
+          <a id="faqInstagram" href="#" target="_blank" rel="noopener noreferrer" class="faq-contact-button">Visit Instagram â†—</a>
+        </article>
+
+        <article class="faq-contact-card">
+          <span class="faq-contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Email Us</h3>
+          <p>For product questions, collaborations and assistance.</p>
+          <a id="faqEmail" href="mailto:" class="faq-contact-button">Send an Email â†—</a>
+        </article>
+
+        <article class="faq-contact-card">
+          <span class="faq-contact-icon whatsapp-icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4a8.2 8.2 0 1 1 15.1-4.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .3.1.4.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.2.3.4 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.5-1-.1-2.2-.6-3.7-1.9-1.2-1.1-2-2.4-2.2-3.3-.2-.9.1-1.7.8-2.6Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <h3>WhatsApp</h3>
+          <p>Have a quick question? Chat with our team directly.</p>
+          <a id="faqWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="faq-contact-button">Chat on WhatsApp â†—</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+
+  <script type="module" src="js/faqs.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+<script type="module" src="js/customer-page-guard.js"></script>
+</body>
+</html>

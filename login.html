@@ -1,0 +1,698 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Sign in or create your ANEKYA account to explore our jewellery collections.">
+
+    <title>Sign In / Register | ANEKYA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- SECURITY ANNOUNCEMENT STRIP -->
+
+    <div class="auth-security-strip">
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+        <span>WELCOME TO THE WORLD OF ANEKYA</span>
+    </div>
+
+
+    <!-- TOP HEADER -->
+
+<header class="auth-topbar">
+
+    <a href="index.html"
+       class="auth-topbar-brand"
+       aria-label="ANEKYA Home">
+
+        <img
+            src="assets/logo/logo.png"
+            alt="ANEKYA - Adorn your Legacy">
+
+        <span>
+            <strong>ANEKYA</strong>
+            <small>ADORN YOUR LEGACY</small>
+        </span>
+
+    </a>
+
+    <!-- ADMIN LOGIN -->
+    <a href="admin/login.html"
+       class="auth-admin-login"
+       aria-label="Admin Login">
+
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+
+        <span>ADMIN LOGIN</span>
+
+        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+
+    </a>
+
+</header>
+
+
+
+    <!-- MAIN AUTHENTICATION LAYOUT -->
+
+    <main class="auth-layout">
+
+
+        <!-- LEFT BRAND PANEL -->
+
+        <section class="auth-brand-panel" aria-label="ANEKYA brand">
+
+            <div class="auth-brand-content">
+
+                <span class="auth-eyebrow">
+                    ADORN YOUR LEGACY
+                </span>
+
+                <h1>
+                    Elegance that<br>
+                    stays with you.
+                </h1>
+
+                <p>
+                    Discover thoughtfully curated jewellery
+                    designed to celebrate every moment.
+                </p>
+
+
+                <!-- BRAND FEATURES -->
+
+                <div class="auth-brand-features">
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="gem" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>Discover Your Style</strong>
+                            <small>
+                                Explore thoughtfully curated jewellery.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="package-check" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>Track Your Orders</strong>
+                            <small>
+                                Follow your purchases from order to delivery.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="heart-handshake" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>A Personal Experience</strong>
+                            <small>
+                                Manage your profile and saved addresses.
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-brand-footer">
+                ANEKYA Â· A celebration of timeless elegance
+            </div>
+
+        </section>
+
+
+
+        <!-- RIGHT AUTHENTICATION PANEL -->
+
+        <section class="auth-form-panel">
+
+            <div class="auth-form-wrapper">
+
+
+                <!-- BACK TO HOME -->
+
+                <a href="index.html" class="auth-back-link">
+                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+                    Back to Home
+                </a>
+
+
+
+                <!-- AUTHENTICATION HEADING -->
+
+                <div class="auth-heading">
+
+                    <span class="auth-eyebrow">
+                        WELCOME TO ANEKYA
+                    </span>
+
+                    <h2 id="authHeading">
+                        Welcome Back
+                    </h2>
+
+                    <p id="authSubheading">
+                        Sign in to continue exploring our collection.
+                    </p>
+
+                </div>
+
+
+
+                <!-- SIGN IN / REGISTER TABS -->
+
+                <div class="auth-tabs"
+                     role="tablist"
+                     aria-label="Account access">
+
+                    <button
+                        type="button"
+                        class="auth-tab active"
+                        id="loginTab"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="loginForm">
+
+                        Sign In
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="auth-tab"
+                        id="registerTab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="registerForm">
+
+                        Create Account
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- AUTHENTICATION STATUS MESSAGE -->
+
+                <div
+                    id="authMessage"
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+
+                <!-- =====================================
+                     LOGIN FORM
+                ====================================== -->
+
+                <form id="loginForm"
+                      class="auth-form"
+                      novalidate>
+
+
+                    <div class="auth-field">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password-target="loginPassword"
+                                aria-label="Show password">
+
+                                <i data-lucide="eye" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="auth-form-options">
+
+                        <span></span>
+
+                        <button
+                            type="button"
+                            class="auth-text-button"
+                            id="forgotPasswordButton">
+
+                            Forgot Password?
+
+                        </button>
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit-button"
+                        id="loginSubmitButton">
+
+                        Sign In
+
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- =====================================
+                     REGISTRATION FORM
+                ====================================== -->
+
+                <form id="registerForm"
+                      class="auth-form"
+                      hidden
+                      novalidate>
+
+
+                    <div class="auth-field">
+
+                        <label for="registerName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="registerEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="registerPassword">
+                            Create Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Minimum 8 characters"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password-target="registerPassword"
+                                aria-label="Show password">
+
+                                <i data-lucide="eye" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+
+                    </div>
+
+
+
+                    <p class="auth-terms">
+                        By creating an account, you agree to provide
+                        accurate contact and delivery information.
+                    </p>
+
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit-button"
+                        id="registerSubmitButton">
+
+                        Create My Account
+
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- =====================================
+                     PROFILE COMPLETION FORM
+                ====================================== -->
+
+                <form id="profileSetupForm"
+                      class="auth-form"
+                      hidden
+                      novalidate>
+
+
+                    <div class="profile-setup-heading">
+
+                        <span class="auth-eyebrow">
+                            ONE LAST STEP
+                        </span>
+
+                        <h3>Complete Your Profile</h3>
+
+                        <p>
+                            Please provide your contact and delivery
+                            details before entering the ANEKYA store.
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="profileName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileName"
+                            name="fullName"
+                            autocomplete="name"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="profilePhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="profilePhone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="profileWhatsapp">
+                            WhatsApp Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="profileWhatsapp"
+                            name="whatsapp"
+                            placeholder="WhatsApp contact number"
+                            inputmode="tel"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="addressLine1">
+                            Address Line 1
+                        </label>
+
+                        <input
+                            type="text"
+                            id="addressLine1"
+                            name="addressLine1"
+                            placeholder="House number, building, street"
+                            autocomplete="address-line1"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="addressLine2">
+                            Address Line 2
+                            <span class="optional-label">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="addressLine2"
+                            name="addressLine2"
+                            placeholder="Landmark, locality"
+                            autocomplete="address-line2">
+
+                    </div>
+
+
+
+                    <div class="auth-two-column">
+
+                        <div class="auth-field">
+
+                            <label for="profileCity">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileCity"
+                                name="city"
+                                autocomplete="address-level2"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="auth-field">
+
+                            <label for="profileState">
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileState"
+                                name="state"
+                                autocomplete="address-level1"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="profilePincode">
+                            PIN Code
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profilePincode"
+                            name="pincode"
+                            placeholder="6-digit PIN code"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                            maxlength="6"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="auth-field">
+
+                        <label for="googleMapsLink">
+                            Google Maps Location Link
+                        </label>
+
+                        <input
+                            type="url"
+                            id="googleMapsLink"
+                            name="googleMapsLink"
+                            placeholder="Paste your Google Maps link"
+                            required>
+
+                        <small class="auth-field-hint">
+                            Open Google Maps, select your delivery location
+                            and copy its share link.
+                        </small>
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit-button"
+                        id="profileSubmitButton">
+
+                        Save Details &amp; Enter Shop
+
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- BOTTOM INFORMATION -->
+
+                <p class="auth-bottom-note" id="authBottomNote">
+                    New to ANEKYA? Create an account to get started.
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- EXISTING JAVASCRIPT â€” PRESERVED -->
+
+    <script src="js/common.js"></script>
+
+    <script type="module" src="js/customer-auth.js"></script>
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

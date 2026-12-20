@@ -1,0 +1,359 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your ANEKYA jewellery order securely.">
+    <title>Checkout | ANEKYA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/checkout.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="checkout-page">
+
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+
+        <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+    <main>
+        <section class="checkout-hero">
+            <div class="anekya-container">
+                <span class="checkout-eyebrow">ALMOST YOURS</span>
+                <h1>Checkout</h1>
+                <p>Review your order and confirm your delivery preferences.</p>
+                <div class="checkout-breadcrumb">
+                    <a href="shop.html">Shop</a><span>/</span>
+                    <a href="cart.html">Cart</a><span>/</span>
+                    <span aria-current="page">Checkout</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="checkout-section">
+            <div class="anekya-container">
+
+                <div id="checkoutLoading" class="checkout-message">
+                    Loading your checkout...
+                </div>
+
+                <div id="checkoutContent" class="checkout-layout" hidden>
+
+                    <div class="checkout-main">
+
+                        <section class="checkout-card">
+                            <div class="checkout-card-heading">
+                                <span class="checkout-step">01</span>
+                                <div>
+                                    <h2>Delivery Address</h2>
+                                    <p>Choose where you would like your order delivered.</p>
+                                </div>
+                            </div>
+
+                            <div id="addressList" class="address-list"></div>
+
+                            <p class="checkout-small-note">
+                                To add or edit an address, visit
+                                <a href="my-my-profile.html">MY PROFILE</a>.
+                            </p>
+                        </section>
+
+                        <section class="checkout-card">
+                            <div class="checkout-card-heading">
+                                <span class="checkout-step">02</span>
+                                <div>
+                                    <h2>Payment Method</h2>
+                                    <p>Select your preferred payment option.</p>
+                                </div>
+                            </div>
+
+                            <div id="paymentOptions" class="payment-options">
+
+                                <label class="payment-option" id="codOption" hidden>
+                                    <input type="radio" name="paymentMethod" value="COD">
+                                    <span class="payment-option-icon">
+                                        <i data-lucide="banknote"></i>
+                                    </span>
+                                    <span class="payment-option-copy">
+                                        <strong>Cash on Delivery</strong>
+                                        <small>Pay when your order arrives. â‚¹20 additional charge.</small>
+                                    </span>
+                                </label>
+
+                                <label class="payment-option" id="upiOption" hidden>
+                                    <input type="radio" name="paymentMethod" value="UPI">
+                                    <span class="payment-option-icon">
+                                        <i data-lucide="smartphone"></i>
+                                    </span>
+                                    <span class="payment-option-copy">
+                                        <strong>Pay Online with UPI</strong>
+                                        <small>Pay using your preferred UPI app. No COD fee.</small>
+                                    </span>
+                                </label>
+
+                                <p id="paymentUnavailable" class="checkout-warning" hidden>
+                                    No payment method is currently available. Please contact ANEKYA.
+                                </p>
+                            </div>
+
+                            <div id="upiInstructions" class="upi-instructions" hidden>
+                                <strong>UPI payment details</strong>
+                                <p>Payee: <span id="upiPayeeName"></span></p>
+                                <p>UPI ID: <span id="upiIdDisplay"></span></p>
+                                <p class="checkout-small-note">
+                                    The payment request will include your order reference when generated.
+                                    Your payment remains unverified until confirmed by the payment provider.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="checkout-card">
+                            <div class="checkout-card-heading">
+                                <span class="checkout-step">03</span>
+                                <div>
+                                    <h2>Review Your Items</h2>
+                                    <p>Confirm the products and quantities in your order.</p>
+                                </div>
+                            </div>
+
+                            <div id="checkoutItems" class="checkout-items"></div>
+                        </section>
+
+                    </div>
+
+                    <aside class="checkout-summary">
+                        <span class="checkout-eyebrow">FINAL REVIEW</span>
+                        <h2>Order Summary</h2>
+
+                        <div class="checkout-summary-row">
+                            <span>Items</span>
+                            <strong id="checkoutQuantity">0</strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>Subtotal</span>
+                            <strong id="checkoutSubtotal">â‚¹0</strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>COD charge</span>
+                            <strong id="checkoutCodCharge">â‚¹0</strong>
+                        </div>
+
+                        <div class="checkout-summary-divider"></div>
+
+                        <div class="checkout-total-row">
+                            <span>Total payable</span>
+                            <strong id="checkoutTotal">â‚¹0</strong>
+                        </div>
+
+                        <p class="checkout-small-note">
+                            Final price and stock availability will be verified before an order is accepted.
+                        </p>
+
+                        <button type="button" id="placeOrderButton"
+                            class="checkout-place-button" disabled>
+                            Place Order
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <p id="checkoutStatus" class="checkout-status" role="status" aria-live="polite">
+                            Order placement will be enabled after secure backend setup.
+                        </p>
+
+                        <a href="cart.html" class="checkout-back-link">
+                            <i data-lucide="arrow-left"></i>
+                            Return to Cart
+                        </a>
+                    </aside>
+
+                </div>
+
+                <div id="checkoutError" class="checkout-error" role="alert" hidden></div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+
+    <script src="js/common.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+    <script>
+        if (window.lucide) window.lucide.createIcons();
+    </script>
+</body>
+</html>

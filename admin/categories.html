@@ -1,0 +1,209 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Manage ANEKYA jewellery categories.">
+    <title>Categories | ANEKYA Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dashboard-page">
+
+<div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">STORE CONFIGURATION</p>
+                <h1>Categories</h1>
+                <p class="muted">Organise your ANEKYA jewellery catalogue.</p>
+            </div>
+
+            <div class="admin-identity">
+                <span class="status-dot"></span>
+                <span id="adminEmail">Checking account...</span>
+            </div>
+        </header>
+
+        <section class="product-toolbar">
+            <div>
+                <h2>Jewellery Categories</h2>
+                <p class="muted">Manage category names, images and display order.</p>
+            </div>
+
+            <button type="button" id="addCategoryButton" class="primary-button">
+                + Add Category
+            </button>
+        </section>
+
+        <section class="product-summary" aria-label="Category statistics">
+            <article class="stat-card">
+                <span>Total Categories</span>
+                <strong id="totalCategories">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Active Categories</span>
+                <strong id="activeCategories">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Inactive Categories</span>
+                <strong id="inactiveCategories">0</strong>
+            </article>
+        </section>
+
+        <section class="product-list-section">
+
+            <div class="product-list-toolbar">
+                <input
+                    type="search"
+                    id="categorySearch"
+                    placeholder="Search categories..."
+                    aria-label="Search categories"
+                >
+
+                <select id="categoryStatusFilter" aria-label="Filter categories">
+                    <option value="">All Categories</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <p id="categoryMessage"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <div id="categoryGrid" class="category-admin-grid">
+                <p class="muted">Loading categories...</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+
+<!-- CATEGORY MODAL -->
+
+<div id="categoryModal" class="admin-modal" hidden>
+
+    <div class="admin-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="categoryModalTitle">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">ANEKYA STORE CONFIGURATION</p>
+                <h2 id="categoryModalTitle">Add Category</h2>
+            </div>
+
+            <button type="button"
+                    id="closeCategoryModal"
+                    class="modal-close"
+                    aria-label="Close category form">Ã—</button>
+        </div>
+
+        <form id="categoryForm">
+
+            <input type="hidden" id="categoryId">
+
+            <div class="form-grid">
+
+                <div class="form-field full-width">
+                    <label for="categoryName">Category Name *</label>
+                    <input id="categoryName"
+                           type="text"
+                           maxlength="80"
+                           placeholder="Enter category name"
+                           required>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="categoryImage">Category Image URL</label>
+                    <input id="categoryImage"
+                           type="url"
+                           placeholder="https://example.com/category.jpg">
+                </div>
+
+                <div class="form-field">
+                    <label for="categoryOrder">Display Order *</label>
+                    <input id="categoryOrder"
+                           type="number"
+                           min="1"
+                           step="1"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="categoryActive">Visibility</label>
+                    <select id="categoryActive">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="image-preview-wrapper">
+                <span>Category Image Preview</span>
+
+                <img
+                    id="categoryImagePreview"
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                    alt="Category image preview"
+                    hidden
+                >
+
+                <p id="categoryImagePlaceholder">
+                    Enter an image URL to preview.
+                </p>
+            </div>
+
+            <p id="categoryFormMessage"
+               class="form-message"
+               role="alert"
+               aria-live="assertive"></p>
+
+            <div class="modal-actions">
+                <button type="button"
+                        id="cancelCategoryButton"
+                        class="secondary-button">Cancel</button>
+
+                <button type="submit"
+                        id="saveCategoryButton"
+                        class="primary-button">Save Category</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script type="module" src="../js/admin/categories.js"></script>
+
+</body>
+</html>

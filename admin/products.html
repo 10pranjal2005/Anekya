@@ -1,0 +1,352 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Manage ANEKYA jewellery products and inventory.">
+
+    <title>Products | ANEKYA Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                <h1>Products</h1>
+                <p class="muted">Manage your ANEKYA jewellery catalogue.</p>
+            </div>
+
+            <div class="admin-identity">
+                <span class="status-dot"></span>
+                <span id="adminEmail">Checking account...</span>
+            </div>
+
+        </header>
+
+        <section class="product-toolbar">
+
+            <div>
+                <h2>Product Catalogue</h2>
+                <p class="muted">
+                    Manage products, jewellery categories and exclusive collections.
+                </p>
+            </div>
+
+            <button type="button" id="addProductButton" class="primary-button">
+                + Add Product
+            </button>
+
+        </section>
+
+        <section class="product-summary" aria-label="Product statistics">
+
+            <article class="stat-card">
+                <span>Total Products</span>
+                <strong id="totalProducts">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Active Products</span>
+                <strong id="activeProducts">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Out of Stock</span>
+                <strong id="outOfStockProducts">0</strong>
+            </article>
+
+        </section>
+
+        <section class="product-list-section">
+
+            <div class="product-list-toolbar">
+
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Search products by name..."
+                    aria-label="Search products"
+                >
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                </select>
+
+                <select id="collectionFilter" aria-label="Filter by collection">
+                    <option value="">All Collections</option>
+                </select>
+
+            </div>
+
+            <p id="productMessage"
+               class="form-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <div class="product-table-wrapper">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Collection</th>
+                            <th scope="col">Market Price</th>
+                            <th scope="col">Our Price</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="8">Loading products...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- PRODUCT FORM MODAL -->
+
+<div id="productModal" class="admin-modal" hidden>
+
+    <div class="admin-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="productModalTitle">
+
+        <div class="modal-heading">
+
+            <div>
+                <p class="eyebrow">ANEKYA INVENTORY</p>
+                <h2 id="productModalTitle">Add New Product</h2>
+            </div>
+
+            <button type="button"
+                    id="closeProductModal"
+                    class="modal-close"
+                    aria-label="Close product form">
+                Ã—
+            </button>
+
+        </div>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <div class="form-grid">
+
+                <div class="form-field full-width">
+
+                    <label for="productName">Product Name *</label>
+
+                    <input
+                        id="productName"
+                        type="text"
+                        placeholder="e.g. Noor Gold Statement Earrings"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <label for="productDescription">Description *</label>
+
+                    <textarea
+                        id="productDescription"
+                        rows="4"
+                        maxlength="1500"
+                        placeholder="Describe the jewellery..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="productCategory">Jewellery Category *</label>
+
+                    <select id="productCategory" required>
+                        <option value="">Select category</option>
+                    </select>
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="productCollection">Exclusive Collection</label>
+
+                    <select id="productCollection">
+                        <option value="">None â€” Category Only</option>
+                    </select>
+
+                    <small class="muted">
+                        Collection assignment is optional. Select None
+                        if the product should appear only in its jewellery category.
+                    </small>
+
+                </div>
+
+                <div class="form-field full-width">
+
+                    <label for="productImage">Product Image URL</label>
+
+                    <input
+                        id="productImage"
+                        type="url"
+                        placeholder="https://example.com/image.jpg"
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="marketPrice">Market Price (â‚¹) *</label>
+
+                    <input
+                        id="marketPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="sellingPrice">Our Price (â‚¹) *</label>
+
+                    <input
+                        id="sellingPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="productStock">Available Stock *</label>
+
+                    <input
+                        id="productStock"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-field">
+
+                    <label for="productStatus">Product Status</label>
+
+                    <select id="productStatus">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="image-preview-wrapper">
+
+                <span>Image Preview</span>
+
+                <img
+                    id="productImagePreview"
+                    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                    alt="Product image preview"
+                    hidden
+                >
+
+                <p id="imagePreviewPlaceholder">
+                    Enter an image URL to preview.
+                </p>
+
+            </div>
+
+            <p id="productFormMessage"
+               class="form-message"
+               role="alert"
+               aria-live="assertive"></p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="cancelProductButton"
+                        class="secondary-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        id="saveProductButton"
+                        class="primary-button">
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script type="module" src="../js/admin/products.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+
+    <meta name="description"
+          content="Secure administrator login for the ANEKYA jewellery store.">
+
+    <title>Admin Login | ANEKYA</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- EXISTING PUBLIC WEBSITE STYLES -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <!-- LUCIDE ICONS -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- =========================================
+         SECURITY ANNOUNCEMENT STRIP
+    ========================================== -->
+
+    <div class="auth-security-strip">
+
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+
+        <span>WELCOME TO THE WORLD OF ANEKYA</span>
+
+    </div>
+
+
+    <!-- =========================================
+         TOP HEADER
+    ========================================== -->
+
+    <header class="auth-topbar">
+
+        <a
+            href="../index.html"
+            class="auth-topbar-brand"
+            aria-label="ANEKYA Home">
+
+            <img
+                src="../assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+
+            <span>
+                <strong>ANEKYA</strong>
+                <small>ADORN YOUR LEGACY</small>
+            </span>
+
+        </a>
+
+    </header>
+
+
+    <!-- =========================================
+         ADMIN AUTHENTICATION LAYOUT
+    ========================================== -->
+
+    <main class="auth-layout">
+
+
+        <!-- LEFT BRAND PANEL -->
+
+        <section
+            class="auth-brand-panel"
+            aria-label="ANEKYA administration">
+
+            <div class="auth-brand-content">
+
+                <span class="auth-eyebrow">
+                    ANEKYA ADMINISTRATION
+                </span>
+
+                <h1>
+                    Manage your<br>
+                    legacy with care.
+                </h1>
+
+                <p>
+                    Access your administration portal to manage
+                    products, collections, orders and customer
+                    experiences across ANEKYA.
+                </p>
+
+
+                <!-- ADMIN FEATURES -->
+
+                <div class="auth-brand-features">
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="package" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>Product Management</strong>
+
+                            <small>
+                                Manage jewellery, collections and inventory.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>Order Management</strong>
+
+                            <small>
+                                Monitor orders and update their progress.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+                            <i data-lucide="shield-check" aria-hidden="true"></i>
+                        </span>
+
+                        <div>
+                            <strong>Secure Administration</strong>
+
+                            <small>
+                                Authorized access for verified administrators.
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-brand-footer">
+                ANEKYA Â· A celebration of timeless elegance
+            </div>
+
+        </section>
+
+
+
+        <!-- RIGHT ADMIN LOGIN PANEL -->
+
+        <section class="auth-form-panel">
+
+            <div class="auth-form-wrapper">
+
+
+                <!-- BACK TO HOME -->
+
+                <a
+                    href="../index.html"
+                    class="auth-back-link">
+
+                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+
+                    Back to Home
+
+                </a>
+
+
+
+                <!-- AUTHENTICATION HEADING -->
+
+                <div class="auth-heading">
+
+                    <span class="auth-eyebrow">
+                        ADMINISTRATION PORTAL
+                    </span>
+
+                    <h2>
+                        Admin Sign In
+                    </h2>
+
+                    <p>
+                        Sign in with your authorized administrator account.
+                    </p>
+
+                </div>
+
+
+
+                <!-- AUTHENTICATION STATUS MESSAGE -->
+
+                <div
+                    id="loginMessage"
+                    class="auth-message"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+
+                <!-- ADMIN LOGIN FORM -->
+
+                <form
+                    id="adminLoginForm"
+                    class="auth-form"
+                    novalidate>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="auth-field">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your admin email"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="adminPasswordToggle"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                <i
+                                    data-lucide="eye"
+                                    aria-hidden="true">
+                                </i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FORGOT PASSWORD -->
+
+                    <div class="auth-form-options">
+
+                        <span></span>
+
+                        <button
+                            type="button"
+                            class="auth-text-button"
+                            id="forgotPasswordButton">
+
+                            Forgot Password?
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="auth-submit-button"
+                        id="loginButton">
+
+                        Sign In to Dashboard
+
+                        <i
+                            data-lucide="arrow-right"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- BOTTOM INFORMATION -->
+
+                <p class="auth-bottom-note">
+                    Restricted access Â· Authorized administrators only
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- EXISTING ADMIN AUTHENTICATION -->
+    <script type="module" src="../js/admin/admin-auth.js"></script>
+
+
+    <!-- INITIALIZE ICONS -->
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

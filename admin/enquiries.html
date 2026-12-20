@@ -1,0 +1,144 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641D25">
+  <title>Customer Enquiries | ANEKYA Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="../index.html">ANEKYA</a>
+            <p class="sidebar-caption">ADMINISTRATION</p>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+    <a class="nav-link active" href="dashboard.html" aria-current="page">Overview</a>
+    <a class="nav-link" href="products.html">Products</a>
+    <a class="nav-link" href="categories.html">Categories</a>
+    <a class="nav-link" href="collections.html">Collections</a>
+    <a class="nav-link" href="orders.html">Orders</a>
+    <a class="nav-link" href="returns.html">Replacements</a>
+    <a class="nav-link" href="enquiries.html">Enquiries</a>
+    <a class="nav-link" href="faqs.html">FAQs</a>
+    <a class="nav-link" href="homepage.html">Homepage</a>
+        </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+    Sign out
+</button>
+    </aside>
+
+    <main class="dashboard-main enquiry-admin-main">
+      <header class="enquiry-admin-header">
+        <div>
+          <p class="enquiry-admin-eyebrow">CUSTOMER COMMUNICATION</p>
+          <h1>Customer Enquiries</h1>
+          <p>View enquiries and respond to customers.</p>
+        </div>
+        <span class="enquiry-live"><span></span> Live updates</span>
+      </header>
+
+      <section class="enquiry-admin-stats">
+        <article><span>Total Enquiries</span><strong id="enquiryTotal">0</strong></article>
+        <article><span>New</span><strong id="enquiryNew">0</strong></article>
+        <article><span>In Progress</span><strong id="enquiryProgress">0</strong></article>
+        <article><span>Responded / Resolved</span><strong id="enquiryResolved">0</strong></article>
+      </section>
+
+      <section class="enquiry-admin-toolbar">
+        <div>
+          <label for="enquirySearch">Search enquiries</label>
+          <input id="enquirySearch" type="search"
+            placeholder="Name, email, phone or message">
+        </div>
+        <div>
+          <label for="enquiryStatusFilter">Filter by status</label>
+          <select id="enquiryStatusFilter">
+            <option value="all">All statuses</option>
+            <option value="New">New</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Responded">Responded</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="enquiry-admin-table-card">
+        <div class="enquiry-admin-table-heading">
+          <h2>All Enquiries</h2>
+          <span id="enquiryCount">0 enquiries</span>
+        </div>
+        <div class="enquiry-admin-table-wrap">
+          <table class="enquiry-admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Enquiry</th>
+                <th scope="col">Received</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiryTableBody">
+              <tr><td colspan="6" class="enquiry-empty">Loading enquiries...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="enquiryPageFeedback" class="enquiry-admin-feedback"
+          role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="enquiry-modal-backdrop" id="enquiryModal" hidden>
+    <section class="enquiry-modal" role="dialog" aria-modal="true"
+      aria-labelledby="enquiryModalTitle">
+      <header class="enquiry-modal-header">
+        <div>
+          <p class="enquiry-admin-eyebrow">CUSTOMER MESSAGE</p>
+          <h2 id="enquiryModalTitle">Enquiry Details</h2>
+        </div>
+        <button type="button" id="closeEnquiryModal"
+          class="enquiry-close-button" aria-label="Close dialog">Ã—</button>
+      </header>
+
+      <div id="enquiryDetails"></div>
+
+      <form id="enquiryReplyForm">
+        <label for="enquiryReply">Your Reply</label>
+        <textarea id="enquiryReply" rows="5" maxlength="3000"
+          placeholder="Write your response to the customer..."></textarea>
+
+        <label for="enquiryAdminNote">Internal Admin Note</label>
+        <textarea id="enquiryAdminNote" rows="2" maxlength="1000"
+          placeholder="Optional note for administrators only..."></textarea>
+
+        <label for="enquiryUpdateStatus">Enquiry Status</label>
+        <select id="enquiryUpdateStatus" required>
+          <option value="New">New</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Responded">Responded</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <p id="enquiryModalFeedback" class="enquiry-admin-feedback"
+          role="status" aria-live="polite"></p>
+
+        <div class="enquiry-modal-actions">
+          <button type="submit" id="saveEnquiryButton">Save Reply &amp; Status</button>
+          <button type="button" id="sendEnquiryEmailButton"
+            class="enquiry-email-button">Save &amp; Open Email</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="../js/admin/enquiries.js"></script>
+</body>
+</html>

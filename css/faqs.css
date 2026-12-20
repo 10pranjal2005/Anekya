@@ -1,0 +1,1066 @@
+
+:root {
+  --wine: #641D25;
+  --deep-wine: #40151A;
+  --cream: #F9EBDD;
+  --soft-cream: #FFF9F2;
+  --warm-cream: #F3E3D4;
+  --gold: #B88A55;
+  --light-gold: #D8B98C;
+  --text: #493735;
+  --muted: #82736E;
+  --border: #E8D9CB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--soft-cream);
+  color: var(--text);
+  font-family: "Lato", sans-serif;
+}
+
+.faq-header {
+  min-height: 76px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--deep-wine);
+}
+
+.faq-logo,
+.faq-footer > a {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.faq-header nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.faq-header nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.faq-header nav a:hover { color: var(--light-gold); }
+
+.faq-hero {
+  padding: 75px 20px 65px;
+  text-align: center;
+  background: linear-gradient(120deg, var(--cream), var(--soft-cream), var(--warm-cream));
+}
+
+.faq-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.faq-hero h1,
+.faq-section-heading h2,
+.faq-contact-heading h2 {
+  color: var(--deep-wine);
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+.faq-hero h1 {
+  font-size: clamp(36px, 5vw, 55px);
+  margin: 15px 0;
+}
+
+.faq-hero > p:last-child,
+.faq-contact-heading > p:last-child {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.faq-content {
+  width: min(850px, 90%);
+  margin: auto;
+  padding: 75px 0 85px;
+}
+
+.faq-section-heading,
+.faq-contact-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.faq-section-heading h2,
+.faq-contact-heading h2 {
+  font-size: clamp(29px, 4vw, 39px);
+  margin: 12px 0;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fffdf9;
+  overflow: hidden;
+  transition: border-color .2s ease;
+}
+
+.faq-item[open] { border-color: var(--light-gold); }
+
+.faq-question {
+  width: 100%;
+  min-height: 66px;
+  padding: 18px 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border: 0;
+  background: transparent;
+  color: var(--deep-wine);
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-question:hover { color: var(--wine); }
+
+.faq-plus {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 400;
+  transition: transform .2s ease;
+}
+
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+
+.faq-answer {
+  padding: 0 21px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.faq-loading,
+.faq-empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fffdf9;
+}
+
+.faq-contact-section {
+  padding: 75px 6% 85px;
+  background: #F5E9DD;
+}
+
+.faq-contact-heading { margin-bottom: 38px; }
+
+.faq-contact-cards {
+  width: min(1150px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.faq-contact-card {
+  min-height: 280px;
+  padding: 28px 23px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.faq-contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(64 21 26 / 7%);
+}
+
+.faq-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--wine);
+  margin-bottom: 13px;
+}
+
+.faq-contact-icon svg { width: 32px; height: 32px; }
+
+.faq-contact-card h3 {
+  color: var(--deep-wine);
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  margin: 12px 0;
+}
+
+.faq-contact-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  flex-grow: 1;
+  margin: 0 0 20px;
+}
+
+.faq-contact-button {
+  width: 100%;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 12px 15px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--wine);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.faq-contact-button:hover { background: var(--deep-wine); }
+
+.faq-footer {
+  padding: 30px 15px;
+  background: var(--deep-wine);
+  text-align: center;
+}
+
+.faq-footer > a { font-size: 22px; }
+
+.faq-footer p {
+  color: var(--cream);
+  opacity: .8;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .faq-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 5%;
+  }
+
+  .faq-header nav { gap: 15px; }
+
+  .faq-contact-cards { grid-template-columns: 1fr; }
+
+  .faq-contact-card { min-height: 250px; }
+
+  .faq-content { padding: 55px 0 65px; }
+
+  .faq-contact-section { padding: 60px 6%; }
+}
+
+@media (max-width: 380px) {
+  .faq-header nav { gap: 10px; }
+  .faq-header nav a { font-size: 12px; }
+}
+
+/* =========================================================
+   ANEKYA — COMMON HEADER & FOOTER
+   Burgundy | Cream | Antique Gold
+   Responsive: Desktop, Tablet and Mobile
+   ========================================================= */
+
+:root {
+    --anekya-burgundy: #641D25;
+    --anekya-deep-wine: #40151A;
+    --anekya-cream: #F9EBDD;
+    --anekya-soft-cream: #FFF9F2;
+    --anekya-gold: #B88A55;
+    --anekya-text: #40151A;
+}
+
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 29px;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    opacity: 0.8;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.anekya-global-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background: var(--anekya-cream);
+    border-bottom: 1px solid rgba(100, 29, 37, 0.09);
+}
+
+.anekya-global-header-inner {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100px;
+    margin: 0 auto;
+    padding: 4px clamp(18px, 3vw, 45px);
+    display: grid;
+    grid-template-columns: 195px minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* HEADER LOGO */
+
+.anekya-global-logo {
+    width: 190px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+}
+
+.anekya-global-logo img {
+    display: block;
+    width: 190px;
+    height: 88px;
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* DESKTOP NAVIGATION */
+
+.anekya-global-desktop-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+    white-space: nowrap;
+}
+
+.anekya-global-desktop-nav a {
+    position: relative;
+    padding: 8px 0;
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.anekya-global-desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 0;
+    height: 1.5px;
+    background: var(--anekya-burgundy);
+    transition: width 0.25s ease;
+}
+
+.anekya-global-desktop-nav a:hover,
+.anekya-global-desktop-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-desktop-nav a:hover::after,
+.anekya-global-desktop-nav a.is-current::after {
+    width: 100%;
+}
+
+/* PROFILE AND CART ICONS */
+
+.anekya-global-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+}
+
+.anekya-global-icon {
+    position: relative;
+    width: 34px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--anekya-burgundy);
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.anekya-global-icon:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+}
+
+.anekya-global-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.anekya-global-cart-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--anekya-burgundy);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.anekya-global-cart-count[hidden] {
+    display: none !important;
+}
+
+/* MOBILE MENU BUTTON */
+
+.anekya-global-menu-button {
+    display: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--anekya-burgundy);
+    cursor: pointer;
+}
+
+.anekya-global-menu-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* MOBILE NAVIGATION */
+
+.anekya-global-mobile-nav {
+    display: none;
+    width: 100%;
+    padding: 7px 20px 15px;
+    flex-direction: column;
+    background: var(--anekya-cream);
+    border-top: 1px solid rgba(100, 29, 37, 0.12);
+}
+
+.anekya-global-mobile-nav a {
+    padding: 11px 4px;
+    border-bottom: 1px solid rgba(100, 29, 37, 0.10);
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.anekya-global-mobile-nav a:last-child {
+    border-bottom: 0;
+}
+
+.anekya-global-mobile-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-mobile-nav[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.anekya-global-footer {
+    width: 100%;
+    margin-top: 30px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+}
+
+/* FOOTER CONTENT */
+
+.anekya-global-footer-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px clamp(22px, 4vw, 55px) 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+/* FOOTER BRAND AND LOGO */
+
+.anekya-global-footer-brand {
+    max-width: 340px;
+}
+
+.anekya-global-footer-brand > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.anekya-global-footer-logo {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: 95px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.anekya-global-footer-tagline {
+    margin: 5px 0;
+    color: var(--anekya-cream);
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+}
+
+.anekya-global-footer-description {
+    max-width: 270px;
+    margin: 0;
+    color: rgba(249, 235, 221, 0.76);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER LINKS */
+
+.anekya-global-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.anekya-global-footer-column h3 {
+    margin: 5px 0;
+    color: var(--anekya-gold);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.anekya-global-footer-column a {
+    color: rgba(249, 235, 221, 0.86);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.anekya-global-footer-column a:hover {
+    color: var(--anekya-gold);
+}
+
+/* FOOTER COPYRIGHT */
+
+.anekya-global-footer-bottom {
+    min-height: 42px;
+    padding: 9px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(249, 235, 221, 0.16);
+}
+
+.anekya-global-footer-bottom p {
+    margin: 0;
+    color: rgba(249, 235, 221, 0.72);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .anekya-global-header-inner {
+        min-height: 88px;
+        grid-template-columns: 155px minmax(0, 1fr) 85px;
+        gap: 8px;
+        padding: 4px 16px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 150px;
+        height: 78px;
+    }
+
+    .anekya-global-desktop-nav {
+        gap: 9px;
+    }
+
+    .anekya-global-desktop-nav a {
+        font-size: 10px;
+    }
+
+    .anekya-global-actions {
+        gap: 9px;
+    }
+
+    .anekya-global-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 22px 24px 20px;
+        gap: 18px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 85px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .anekya-global-announcement {
+        min-height: 27px;
+        padding: 4px 6px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .anekya-global-header-inner {
+        min-height: 72px;
+        padding: 3px 14px;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 135px;
+        height: 66px;
+    }
+
+    .anekya-global-desktop-nav {
+        display: none;
+    }
+
+    .anekya-global-actions {
+        gap: 10px;
+    }
+
+    .anekya-global-icon {
+        width: 30px;
+        height: 34px;
+    }
+
+    .anekya-global-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .anekya-global-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .anekya-global-mobile-nav:not([hidden]) {
+        display: flex;
+    }
+
+    /* MOBILE FOOTER */
+
+    .anekya-global-footer {
+        margin-top: 25px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 20px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
+    }
+
+    .anekya-global-footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 82px;
+    }
+
+    .anekya-global-footer-tagline {
+        font-size: 17px;
+    }
+
+    .anekya-global-footer-description {
+        font-size: 12px;
+    }
+
+    .anekya-global-footer-column {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-column h3 {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .anekya-global-footer-column a {
+        font-size: 11px;
+    }
+
+    .anekya-global-footer-bottom {
+        min-height: 38px;
+        padding: 8px 12px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .anekya-global-footer-bottom p {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .anekya-global-header-inner {
+        min-height: 66px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 120px;
+        height: 60px;
+    }
+
+    .anekya-global-actions {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 18px 15px;
+        gap: 18px 12px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 170px;
+        height: 75px;
+    }
+}
+
+/* =========================================================
+   ANEKYA — ANNOUNCEMENT BAR
+   Matching the original Shop page appearance
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 37px;
+    box-sizing: border-box;
+    padding: 7px 14px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 9px;
+
+    background: #40151A;
+    color: #F9EBDD;
+
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    color: #F9EBDD;
+    opacity: 0.8;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .anekya-global-announcement {
+        min-height: 34px;
+        padding: 7px 8px;
+        gap: 5px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   ANEKYA FAQ — ROYAL HERO REDESIGN
+   Append at the bottom of faqs.css
+========================================= */
+
+.faq-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 340px;
+    padding: 76px 24px 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 120%,
+            rgba(184, 138, 85, 0.22) 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            125deg,
+            #351016 0%,
+            #641D25 48%,
+            #48131D 100%
+        );
+
+    border-bottom: 3px solid #B88A55;
+    box-shadow: 0 14px 35px rgba(55, 15, 22, 0.13);
+}
+
+/* Fine inner gold frame */
+.faq-hero::before {
+    content: "";
+    position: absolute;
+    inset: 18px 24px;
+    border: 1px solid rgba(216, 185, 140, 0.42);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Soft decorative glow */
+.faq-hero::after {
+    content: "✧";
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(216, 185, 140, 0.13);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(150px, 20vw, 270px);
+    line-height: 1;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Eyebrow */
+.faq-hero .faq-eyebrow {
+    color: #D8B98C;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin: 0 0 22px;
+}
+
+/* Main heading */
+.faq-hero h1 {
+    color: #FFF7ED;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -1.2px;
+    max-width: 1000px;
+    margin: 0 auto 20px;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Gold ornamental divider */
+.faq-hero h1::after {
+    content: "";
+    display: block;
+    width: 105px;
+    height: 2px;
+    margin: 22px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8B98C,
+        #B88A55,
+        #D8B98C,
+        transparent
+    );
+}
+
+/* Supporting text */
+.faq-hero > p:last-child {
+    color: #F1DED0;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0 auto;
+    opacity: 0.96;
+}
+
+/* Keep the next section visually distinct */
+.faq-content {
+    position: relative;
+    background: #FFF9F2;
+    padding-top: 76px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .faq-hero {
+        min-height: 300px;
+        padding: 65px 25px 68px;
+    }
+
+    .faq-hero::before {
+        inset: 14px 15px;
+    }
+
+    .faq-hero::after {
+        right: -5%;
+        font-size: 180px;
+    }
+
+    .faq-hero .faq-eyebrow {
+        font-size: 11px;
+        letter-spacing: 3.5px;
+        margin-bottom: 17px;
+    }
+
+    .faq-hero h1 {
+        font-size: clamp(34px, 7vw, 48px);
+        letter-spacing: -0.6px;
+    }
+
+    .faq-hero > p:last-child {
+        font-size: 14px;
+        max-width: 460px;
+    }
+
+    .faq-content {
+        padding-top: 58px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .faq-hero {
+        min-height: 270px;
+        padding: 55px 22px 58px;
+    }
+
+    .faq-hero::before {
+        inset: 12px;
+    }
+
+    .faq-hero::after {
+        right: -20%;
+        font-size: 145px;
+    }
+
+    .faq-hero .faq-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+    }
+
+    .faq-hero h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        margin-bottom: 16px;
+    }
+
+    .faq-hero h1::after {
+        width: 75px;
+        margin-top: 17px;
+    }
+
+    .faq-hero > p:last-child {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .faq-content {
+        padding-top: 45px;
+    }
+}

@@ -1,0 +1,517 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#641D25">
+    <meta name="description" content="Explore the ANEKYA jewellery collection. Discover elegant pieces for every occasion.">
+
+    <title>Shop | ANEKYA - Adorn Your Legacy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/shop.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="shop-page">
+
+    <!-- ANNOUNCEMENT -->
+
+<div class="anekya-global-announcement">
+    <span aria-hidden="true">âœ¦</span>
+    <span>Free Shipping Across India</span>
+    <span class="anekya-global-announcement-divider">|</span>
+    <span>COD Available</span>
+    <span aria-hidden="true">âœ¦</span>
+</div>
+
+
+        <!-- ANEKYA COMMON HEADER -->
+<header class="anekya-global-header">
+
+    <div class="anekya-global-header-inner">
+
+        <!-- BRAND LOGO -->
+        <a href="index.html"
+           class="anekya-global-logo"
+           aria-label="ANEKYA Home">
+
+            <img
+                src="assets/logo/logo.png"
+                alt="ANEKYA - Adorn your Legacy">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="anekya-global-desktop-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="shop.html" data-page="shop.html">SHOP</a>
+            <a href="return-replacement.html"
+               data-page="return-replacement.html">
+                RETURN &amp; REPLACEMENT
+            </a>
+            <a href="about.html" data-page="about.html">ABOUT US</a>
+            <a href="faqs.html" data-page="faqs.html">FAQs</a>
+            <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+        </nav>
+
+        <!-- HEADER ICONS AND MOBILE MENU -->
+<div class="anekya-global-actions">
+
+    <!-- My Profile -->
+    <a href="my-profile.html"
+       class="anekya-global-icon"
+       aria-label="My Profile"
+       title="My Profile">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+    </a>
+
+    <!-- Shopping Cart -->
+    <a href="cart.html"
+       class="anekya-global-icon"
+       aria-label="Shopping Cart"
+       title="Shopping Cart">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="cartCount" class="anekya-global-cart-count" hidden>0</span>
+    </a>
+
+    <!-- Mobile Menu -->
+    <button
+        class="anekya-global-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavigation">
+        <i data-lucide="menu" aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="anekya-global-mobile-nav"
+         id="mobileNavigation"
+         aria-label="Mobile navigation"
+         hidden>
+
+        <a href="index.html" data-page="index.html">HOME</a>
+        <a href="shop.html" data-page="shop.html">SHOP</a>
+        <a href="return-replacement.html"
+           data-page="return-replacement.html">
+            RETURN &amp; REPLACEMENT
+        </a>
+        <a href="about.html" data-page="about.html">ABOUT US</a>
+        <a href="faqs.html" data-page="faqs.html">FAQs</a>
+        <a href="contact.html" data-page="contact.html">CONTACT US</a>
+
+    </nav>
+
+</header>
+
+
+    <main>
+
+        <!-- SHOP HERO -->
+
+        <section class="shop-hero">
+
+            <div class="anekya-container">
+
+                <div class="shop-hero-content">
+
+                    <span class="shop-eyebrow">THE ANEKYA COLLECTION</span>
+
+                    <h1>Find Your Signature Elegance</h1>
+
+                    <p>
+                        Thoughtfully curated jewellery to make
+                        every moment a little more memorable.
+                    </p>
+
+                    <a href="#shopCatalogue" class="shop-hero-button">
+                        Explore Collection
+                        <i data-lucide="arrow-down" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTIONS -->
+
+        <section class="shop-collections section">
+
+            <div class="anekya-container">
+
+                <div class="shop-section-heading">
+
+                    <span class="shop-eyebrow">CURATED FOR YOU</span>
+
+                    <h2>Explore Our Collections</h2>
+
+                    <p>
+                        Discover something special for every style and occasion.
+                    </p>
+
+                </div>
+
+
+                <div class="collection-grid" id="collectionGrid">
+
+                    <div class="shop-loading">
+                        Loading collections...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- CATEGORIES -->
+
+<section class="shop-categories section">
+
+    <div class="anekya-container">
+
+        <div class="shop-section-heading">
+            <span class="shop-eyebrow">EXPLORE BY STYLE</span>
+            <h2>Shop by Category</h2>
+        </div>
+
+        <div class="category-list" id="categoryList">
+
+            <!-- PERMANENT ALL JEWELLERY CARD -->
+            <button
+                type="button"
+                class="category-card active"
+                data-category-id="all"
+                aria-label="Explore all jewellery">
+
+                <img
+                    class="category-card-image"
+                    src="https://www.image2url.com/r2/default/images/1797793132223-77af2c3c-1e86-4226-a353-5314ac94e0ca.png"
+                    alt=""
+                    loading="lazy">
+
+                <span class="category-card-overlay"></span>
+
+                <span class="category-card-content">
+                    <span class="category-card-eyebrow">THE COMPLETE COLLECTION</span>
+                    <strong>All Jewellery</strong>
+                    <span class="category-card-link">Explore Collection</span>
+                </span>
+
+            </button>
+
+            <!-- ADMIN-MANAGED CATEGORY CARDS -->
+            <div
+                id="dynamicCategoryCards"
+                class="category-card-items">
+
+                <p class="shop-loading">
+                    Loading categories...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- PRODUCT CATALOGUE -->
+
+        <section class="shop-catalogue section" id="shopCatalogue">
+
+            <div class="anekya-container">
+
+                <div class="shop-section-heading catalogue-heading">
+
+                    <span class="shop-eyebrow">THE ANEKYA EDIT</span>
+
+                    <h2 id="catalogueTitle">Our Jewellery</h2>
+
+                    <p id="catalogueDescription">
+                        Explore our complete collection.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="shop-toolbar">
+
+                    <div class="shop-search-box">
+
+                        <i data-lucide="search" aria-hidden="true"></i>
+
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Search jewellery..."
+                            aria-label="Search jewellery products"
+                        >
+
+                    </div>
+
+
+                    <div class="shop-filter-controls">
+
+                        <label class="visually-hidden" for="categoryFilter">
+                            Filter by category
+                        </label>
+
+                        <select id="categoryFilter">
+
+                            <option value="all">All Categories</option>
+
+                        </select>
+
+
+                        <label class="visually-hidden" for="sortProducts">
+                           Sort products
+                        </label>
+
+                        <select id="sortProducts">
+
+                            <option value="default">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="catalogue-result-row">
+
+                    <p id="productResultCount" aria-live="polite">
+                        Loading products...
+                    </p>
+
+                    <button
+                        type="button"
+                        id="clearFiltersButton"
+                        class="clear-filters-button">
+
+                        Clear Filters
+
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCTS -->
+
+                <div class="product-grid" id="productGrid">
+
+                    <div class="shop-loading">
+                        Loading jewellery...
+                    </div>
+
+                </div>
+
+
+                <div class="shop-empty-state" id="shopEmptyState" hidden>
+
+                    <i data-lucide="package-open" aria-hidden="true"></i>
+
+                    <h3>No Products Found</h3>
+
+                    <p>
+                        We couldn't find any products matching your selection.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="shop-reset-button"
+                        id="resetShopButton">
+
+                        View All Products
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION STRIP -->
+
+        <section class="shop-benefits">
+
+            <div class="anekya-container">
+
+                <div class="shop-benefits-grid">
+
+                    <div class="shop-benefit">
+
+                        <i data-lucide="truck" aria-hidden="true"></i>
+
+                        <div>
+                            <h3>Delivery Across India</h3>
+                            <p>We deliver to your doorstep.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="shop-benefit">
+
+                        <i data-lucide="shield-check" aria-hidden="true"></i>
+
+                        <div>
+                            <h3>Secure Shopping</h3>
+                            <p>A simple and reliable experience.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="shop-benefit">
+
+                        <i data-lucide="headset" aria-hidden="true"></i>
+
+                        <div>
+                            <h3>Customer Support</h3>
+                            <p>We're here to help you.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ANEKYA COMMON FOOTER -->
+<footer class="anekya-global-footer">
+
+    <div class="anekya-global-footer-inner">
+
+        <!-- BRAND -->
+        <div class="anekya-global-footer-brand">
+
+            <a href="index.html" aria-label="ANEKYA Home">
+                <img
+                    src="assets/logo/footer_logo.png"
+                    alt="ANEKYA - Adorn your Legacy"
+                    class="anekya-global-footer-logo">
+            </a>
+
+            <p class="anekya-global-footer-tagline">
+                Adorn your Legacy.
+            </p>
+
+            <p class="anekya-global-footer-description">
+                Timeless jewellery, thoughtfully curated
+                to celebrate your individuality.
+            </p>
+
+        </div>
+
+        <!-- SHOP LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>SHOP</h3>
+
+            <a href="shop.html">All Jewellery</a>
+            <a href="shop.html">Exclusive Collection</a>
+            <a href="cart.html">Shopping Cart</a>
+
+        </div>
+
+        <!-- INFORMATION LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>INFORMATION</h3>
+
+            <a href="about.html">About Us</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="return-replacement.html">
+                Return &amp; Replacement
+            </a>
+
+        </div>
+
+        <!-- CONTACT LINKS -->
+        <div class="anekya-global-footer-column">
+
+            <h3>GET IN TOUCH</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="my-profile.html">My Account</a>
+
+        </div>
+
+    </div>
+
+    <div class="anekya-global-footer-bottom">
+
+        <p>
+            Â© <span id="currentYear"></span>
+            ANEKYA. All Rights Reserved.
+        </p>
+
+        <p>Adorn your Legacy.</p>
+
+    </div>
+
+</footer>
+
+
+    <!-- ADD TO CART MESSAGE -->
+
+    <div class="shop-toast"
+         id="shopToast"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+
+    <script src="js/common.js"></script>
+
+    <script type="module" src="js/shop.js"></script>
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

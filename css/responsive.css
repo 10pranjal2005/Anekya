@@ -1,0 +1,395 @@
+
+/* =====================================================
+   ANEKYA — RESPONSIVE DESIGN
+   Desktop | Laptop | Tablet | Mobile
+===================================================== */
+
+/* GLOBAL RESPONSIVE SAFETY */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1441px) {
+    .anekya-container {
+        width: min(90%, 1440px);
+    }
+
+    .anekya-global-header-inner {
+        min-height: 125px;
+        padding-inline: 4%;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 225px;
+        height: 112px;
+    }
+}
+
+/* =====================================================
+   DESKTOP AND LAPTOP
+===================================================== */
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .anekya-global-header-inner {
+        min-height: 115px;
+        padding-inline: 3%;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 195px;
+        height: 100px;
+    }
+
+    .anekya-global-desktop-nav {
+        gap: clamp(12px, 1.4vw, 22px);
+    }
+
+    .anekya-global-desktop-nav a {
+        font-size: 11px;
+    }
+}
+
+/* =====================================================
+   TABLETS AND SMALL LAPTOPS
+===================================================== */
+
+@media (max-width: 1024px) {
+    .anekya-global-header-inner {
+        min-height: 105px;
+        padding-inline: 3%;
+        gap: 12px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 180px;
+        height: 92px;
+    }
+
+    .anekya-global-desktop-nav {
+        gap: 10px;
+    }
+
+    .anekya-global-desktop-nav a {
+        font-size: 10px;
+    }
+
+    .anekya-global-actions {
+        gap: 12px;
+    }
+
+    .section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+}
+
+/* =====================================================
+   MOBILE AND TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+    .anekya-container {
+        width: 92%;
+    }
+
+    .section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    /* Header */
+    .anekya-global-header-inner {
+        min-height: 88px;
+        padding: 5px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .anekya-global-desktop-nav {
+        display: none;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 155px;
+        height: 80px;
+    }
+
+    .anekya-global-logo img {
+        display: block;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .anekya-global-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .anekya-global-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        min-height: 40px;
+    }
+
+    .anekya-global-icon i {
+        width: 21px;
+        height: 21px;
+    }
+
+    .anekya-global-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Mobile Navigation */
+    .anekya-global-mobile-nav:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .anekya-global-mobile-nav a {
+        display: block;
+        padding: 13px 6%;
+    }
+
+    /* Announcement */
+    .announcement-bar {
+        font-size: 11px;
+        padding: 7px 8px;
+        text-align: center;
+    }
+
+    /* Homepage Hero */
+    .homepage-hero-carousel {
+        min-height: 360px;
+        height: 58vh;
+        max-height: 620px;
+    }
+
+    .homepage-hero-content {
+        padding: 0 0 65px 6%;
+    }
+
+    .homepage-carousel-indicators {
+        bottom: 18px;
+    }
+
+    .homepage-explore-button {
+        min-width: 0;
+        padding: 14px 22px;
+        font-size: 14px;
+        gap: 16px;
+    }
+
+    /* Newsletter */
+    .newsletter-section {
+        padding: 28px 0;
+    }
+
+    /* Footer */
+    .anekya-global-footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 22px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 100px;
+        object-fit: contain;
+    }
+
+    .anekya-global-footer-bottom {
+        flex-wrap: wrap;
+        gap: 10px;
+        text-align: center;
+    }
+
+    /* Modal */
+    .modal-content {
+        padding: 23px;
+    }
+
+    /* Notifications */
+    .toast-container {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .toast {
+        max-width: 100%;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .anekya-container {
+        width: 90%;
+    }
+
+    .section {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .anekya-global-header-inner {
+        min-height: 80px;
+        padding-inline: 4%;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 138px;
+        height: 74px;
+    }
+
+    .anekya-global-actions {
+        gap: 9px;
+    }
+
+    .anekya-global-icon {
+        min-width: 32px;
+    }
+
+    .anekya-global-icon i {
+        width: 19px;
+        height: 19px;
+    }
+
+    .anekya-global-menu-button {
+        width: 35px;
+        height: 38px;
+    }
+
+    .announcement-bar {
+        font-size: 10px;
+    }
+
+    /* Homepage Hero */
+    .homepage-hero-carousel {
+        min-height: 330px;
+        height: 55vh;
+    }
+
+    .homepage-hero-content {
+        padding: 0 0 58px 5%;
+    }
+
+    .homepage-explore-button {
+        padding: 12px 17px;
+        font-size: 13px;
+        gap: 12px;
+    }
+
+    /* Footer */
+    .anekya-global-footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+        padding-inline: 18px;
+    }
+
+    .anekya-global-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .anekya-global-footer-logo {
+        width: 175px;
+        height: 90px;
+    }
+
+    .anekya-global-footer-bottom {
+        padding: 15px;
+        font-size: 11px;
+    }
+
+    .btn {
+        padding: 11px 19px;
+        font-size: 13px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+    .anekya-global-header-inner {
+        min-height: 74px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 120px;
+        height: 66px;
+    }
+
+    .anekya-global-actions {
+        gap: 6px;
+    }
+
+    .anekya-global-icon i {
+        width: 18px;
+        height: 18px;
+    }
+
+    .anekya-global-menu-button {
+        width: 32px;
+    }
+
+    .homepage-explore-button {
+        font-size: 12px;
+        padding: 11px 14px;
+    }
+
+    .anekya-global-footer-inner {
+        gap: 20px 10px;
+    }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

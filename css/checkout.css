@@ -1,0 +1,1231 @@
+
+/* =====================================================
+   ANEKYA - CHECKOUT
+===================================================== */
+
+.checkout-page {
+    background: var(--soft-cream);
+}
+
+.checkout-hero {
+    padding: 55px 0 45px;
+    background: var(--deep-wine);
+    color: var(--cream);
+}
+
+.checkout-eyebrow {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+}
+
+.checkout-hero h1 {
+    margin: 10px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 500;
+}
+
+.checkout-hero p {
+    color: rgba(249, 235, 221, .78);
+    font-size: 13px;
+}
+
+.checkout-breadcrumb {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    color: rgba(249, 235, 221, .7);
+    font-size: 11px;
+}
+
+.checkout-breadcrumb a:hover {
+    color: var(--light-gold);
+}
+
+.checkout-section {
+    min-height: 500px;
+    padding: 55px 0 80px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: start;
+    gap: 30px;
+}
+
+.checkout-layout[hidden],
+.checkout-message[hidden],
+.checkout-error[hidden],
+.payment-option[hidden],
+.upi-instructions[hidden],
+.checkout-warning[hidden] {
+    display: none !important;
+}
+
+.checkout-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.checkout-card,
+.checkout-summary {
+    padding: 27px;
+    border: 1px solid var(--border);
+    background: var(--white);
+}
+
+.checkout-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.checkout-step {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background: var(--cream);
+    color: var(--burgundy);
+    font-family: var(--font-heading);
+    font-size: 15px;
+}
+
+.checkout-card-heading h2,
+.checkout-summary h2 {
+    color: var(--deep-wine);
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.checkout-card-heading p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ADDRESSES */
+
+.address-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.address-option {
+    display: flex;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.address-option:has(input:checked) {
+    border-color: var(--burgundy);
+    background: #FFF9F2;
+}
+
+.address-option input {
+    margin-top: 4px;
+    accent-color: var(--burgundy);
+}
+
+.address-copy {
+    min-width: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.address-copy strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--deep-wine);
+    font-size: 12px;
+}
+
+.address-default {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--success);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.checkout-small-note {
+    margin-top: 17px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.checkout-small-note a {
+    color: var(--burgundy);
+    text-decoration: underline;
+}
+
+/* PAYMENT */
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.payment-option:has(input:checked) {
+    border-color: var(--burgundy);
+    background: #FFF9F2;
+}
+
+.payment-option input {
+    accent-color: var(--burgundy);
+}
+
+.payment-option-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--cream);
+    color: var(--burgundy);
+}
+
+.payment-option-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.payment-option-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.payment-option-copy strong {
+    color: var(--deep-wine);
+    font-size: 12px;
+}
+
+.payment-option-copy small {
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.upi-instructions {
+    margin-top: 15px;
+    padding: 16px;
+    background: var(--cream);
+    color: var(--deep-wine);
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.upi-instructions > strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+}
+
+.checkout-warning {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+/* ITEMS */
+
+.checkout-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checkout-product {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.checkout-product:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.checkout-product img {
+    width: 68px;
+    height: 75px;
+    object-fit: cover;
+    background: var(--warm-cream);
+}
+
+.checkout-product h3 {
+    color: var(--deep-wine);
+    font-family: var(--font-heading);
+    font-size: 14px;
+}
+
+.checkout-product p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.checkout-product-price {
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* SUMMARY */
+
+.checkout-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.checkout-summary h2 {
+    margin: 10px 0 25px;
+}
+
+.checkout-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 17px 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.checkout-summary-row strong {
+    color: var(--deep-wine);
+    text-align: right;
+}
+
+.checkout-summary-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: var(--border);
+}
+
+.checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--deep-wine);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.checkout-total-row strong {
+    color: var(--burgundy);
+    font-size: 20px;
+}
+
+.checkout-place-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 12px;
+    border: 0;
+    background: var(--burgundy);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.checkout-place-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.checkout-status {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.checkout-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.checkout-back-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.checkout-error {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #E5B8B8;
+    background: #FFF1F1;
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.checkout-message {
+    padding: 60px 20px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .checkout-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+    }
+
+    .checkout-card,
+    .checkout-summary {
+        padding: 21px;
+    }
+
+    .address-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+
+    .checkout-section {
+        padding: 35px 0 55px;
+    }
+}
+
+@media (max-width: 480px) {
+    .checkout-hero {
+        padding: 40px 0;
+    }
+
+    .checkout-card,
+    .checkout-summary {
+        padding: 17px;
+    }
+
+    .checkout-card-heading h2 {
+        font-size: 19px;
+    }
+
+    .checkout-product {
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 9px;
+    }
+
+    .checkout-product img {
+        width: 58px;
+        height: 65px;
+    }
+
+    .checkout-product h3 {
+        font-size: 12px;
+    }
+
+    .checkout-product-price {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   PLACE ORDER BUTTON - ACTIVE / DISABLED
+========================================== */
+
+.checkout-place-button {
+    width: 100%;
+    background: #641D25;
+    color: #FFF9F2;
+    opacity: 1;
+    cursor: pointer;
+    border: 1px solid #641D25;
+    transition: background 0.25s ease,
+                opacity 0.25s ease,
+                transform 0.25s ease;
+}
+
+.checkout-place-button:not(:disabled):hover {
+    background: #40151A;
+    border-color: #40151A;
+    opacity: 1;
+}
+
+.checkout-place-button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.checkout-place-button:disabled {
+    background: #B9A0A1;
+    border-color: #B9A0A1;
+    color: #FFFFFF;
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+/* =========================================================
+   ANEKYA — COMMON HEADER & FOOTER
+   Burgundy | Cream | Antique Gold
+   Responsive: Desktop, Tablet and Mobile
+   ========================================================= */
+
+:root {
+    --anekya-burgundy: #641D25;
+    --anekya-deep-wine: #40151A;
+    --anekya-cream: #F9EBDD;
+    --anekya-soft-cream: #FFF9F2;
+    --anekya-gold: #B88A55;
+    --anekya-text: #40151A;
+}
+
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 29px;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    opacity: 0.8;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.anekya-global-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background: var(--anekya-cream);
+    border-bottom: 1px solid rgba(100, 29, 37, 0.09);
+}
+
+.anekya-global-header-inner {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100px;
+    margin: 0 auto;
+    padding: 4px clamp(18px, 3vw, 45px);
+    display: grid;
+    grid-template-columns: 195px minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* HEADER LOGO */
+
+.anekya-global-logo {
+    width: 190px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+}
+
+.anekya-global-logo img {
+    display: block;
+    width: 190px;
+    height: 88px;
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* DESKTOP NAVIGATION */
+
+.anekya-global-desktop-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+    white-space: nowrap;
+}
+
+.anekya-global-desktop-nav a {
+    position: relative;
+    padding: 8px 0;
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.anekya-global-desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 0;
+    height: 1.5px;
+    background: var(--anekya-burgundy);
+    transition: width 0.25s ease;
+}
+
+.anekya-global-desktop-nav a:hover,
+.anekya-global-desktop-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-desktop-nav a:hover::after,
+.anekya-global-desktop-nav a.is-current::after {
+    width: 100%;
+}
+
+/* PROFILE AND CART ICONS */
+
+.anekya-global-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+}
+
+.anekya-global-icon {
+    position: relative;
+    width: 34px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--anekya-burgundy);
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.anekya-global-icon:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+}
+
+.anekya-global-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.anekya-global-cart-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--anekya-burgundy);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.anekya-global-cart-count[hidden] {
+    display: none !important;
+}
+
+/* MOBILE MENU BUTTON */
+
+.anekya-global-menu-button {
+    display: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--anekya-burgundy);
+    cursor: pointer;
+}
+
+.anekya-global-menu-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* MOBILE NAVIGATION */
+
+.anekya-global-mobile-nav {
+    display: none;
+    width: 100%;
+    padding: 7px 20px 15px;
+    flex-direction: column;
+    background: var(--anekya-cream);
+    border-top: 1px solid rgba(100, 29, 37, 0.12);
+}
+
+.anekya-global-mobile-nav a {
+    padding: 11px 4px;
+    border-bottom: 1px solid rgba(100, 29, 37, 0.10);
+    color: var(--anekya-text);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.anekya-global-mobile-nav a:last-child {
+    border-bottom: 0;
+}
+
+.anekya-global-mobile-nav a.is-current {
+    color: var(--anekya-burgundy);
+}
+
+.anekya-global-mobile-nav[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.anekya-global-footer {
+    width: 100%;
+    margin-top: 30px;
+    background: var(--anekya-deep-wine);
+    color: var(--anekya-cream);
+    font-family: "Lato", sans-serif;
+}
+
+/* FOOTER CONTENT */
+
+.anekya-global-footer-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px clamp(22px, 4vw, 55px) 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+/* FOOTER BRAND AND LOGO */
+
+.anekya-global-footer-brand {
+    max-width: 340px;
+}
+
+.anekya-global-footer-brand > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.anekya-global-footer-logo {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: 95px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.anekya-global-footer-tagline {
+    margin: 5px 0;
+    color: var(--anekya-cream);
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+}
+
+.anekya-global-footer-description {
+    max-width: 270px;
+    margin: 0;
+    color: rgba(249, 235, 221, 0.76);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER LINKS */
+
+.anekya-global-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.anekya-global-footer-column h3 {
+    margin: 5px 0;
+    color: var(--anekya-gold);
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.anekya-global-footer-column a {
+    color: rgba(249, 235, 221, 0.86);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.anekya-global-footer-column a:hover {
+    color: var(--anekya-gold);
+}
+
+/* FOOTER COPYRIGHT */
+
+.anekya-global-footer-bottom {
+    min-height: 42px;
+    padding: 9px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(249, 235, 221, 0.16);
+}
+
+.anekya-global-footer-bottom p {
+    margin: 0;
+    color: rgba(249, 235, 221, 0.72);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .anekya-global-header-inner {
+        min-height: 88px;
+        grid-template-columns: 155px minmax(0, 1fr) 85px;
+        gap: 8px;
+        padding: 4px 16px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 150px;
+        height: 78px;
+    }
+
+    .anekya-global-desktop-nav {
+        gap: 9px;
+    }
+
+    .anekya-global-desktop-nav a {
+        font-size: 10px;
+    }
+
+    .anekya-global-actions {
+        gap: 9px;
+    }
+
+    .anekya-global-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 22px 24px 20px;
+        gap: 18px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 85px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .anekya-global-announcement {
+        min-height: 27px;
+        padding: 4px 6px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .anekya-global-header-inner {
+        min-height: 72px;
+        padding: 3px 14px;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 135px;
+        height: 66px;
+    }
+
+    .anekya-global-desktop-nav {
+        display: none;
+    }
+
+    .anekya-global-actions {
+        gap: 10px;
+    }
+
+    .anekya-global-icon {
+        width: 30px;
+        height: 34px;
+    }
+
+    .anekya-global-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .anekya-global-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .anekya-global-mobile-nav:not([hidden]) {
+        display: flex;
+    }
+
+    /* MOBILE FOOTER */
+
+    .anekya-global-footer {
+        margin-top: 25px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 20px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
+    }
+
+    .anekya-global-footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .anekya-global-footer-logo {
+        width: 190px;
+        height: 82px;
+    }
+
+    .anekya-global-footer-tagline {
+        font-size: 17px;
+    }
+
+    .anekya-global-footer-description {
+        font-size: 12px;
+    }
+
+    .anekya-global-footer-column {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-column h3 {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .anekya-global-footer-column a {
+        font-size: 11px;
+    }
+
+    .anekya-global-footer-bottom {
+        min-height: 38px;
+        padding: 8px 12px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .anekya-global-footer-bottom p {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .anekya-global-header-inner {
+        min-height: 66px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .anekya-global-logo,
+    .anekya-global-logo img {
+        width: 120px;
+        height: 60px;
+    }
+
+    .anekya-global-actions {
+        gap: 8px;
+    }
+
+    .anekya-global-footer-inner {
+        padding: 18px 15px;
+        gap: 18px 12px;
+    }
+
+    .anekya-global-footer-logo {
+        width: 170px;
+        height: 75px;
+    }
+}
+
+/* =========================================================
+   ANEKYA — ANNOUNCEMENT BAR
+   Matching the original Shop page appearance
+   ========================================================= */
+
+.anekya-global-announcement {
+    width: 100%;
+    min-height: 37px;
+    box-sizing: border-box;
+    padding: 7px 14px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 9px;
+
+    background: #40151A;
+    color: #F9EBDD;
+
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.35px;
+    text-align: center;
+}
+
+.anekya-global-announcement-divider {
+    margin: 0 4px;
+    color: #F9EBDD;
+    opacity: 0.8;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .anekya-global-announcement {
+        min-height: 34px;
+        padding: 7px 8px;
+        gap: 5px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   ANEKYA — CHECKOUT HERO SECTION FIX
+   Improved height, spacing, typography and responsiveness
+========================================================= */
+
+.checkout-hero {
+    width: 100%;
+    min-height: 0;
+    padding: 48px 0 38px !important;
+    box-sizing: border-box;
+    background: #40151A !important;
+    color: #F9EBDD !important;
+}
+
+/* Hero eyebrow */
+.checkout-hero .checkout-eyebrow {
+    margin: 0 0 12px;
+    color: #D8B98C !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* Main heading */
+.checkout-hero h1 {
+    margin: 0 0 12px !important;
+    color: #F9EBDD !important;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 4.2vw, 54px) !important;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+
+/* Hero description */
+.checkout-hero p {
+    margin: 0;
+    color: rgba(249, 235, 221, 0.82) !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Breadcrumb */
+.checkout-hero .checkout-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: rgba(249, 235, 221, 0.72) !important;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.checkout-hero .checkout-breadcrumb a {
+    color: rgba(249, 235, 221, 0.82) !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.checkout-hero .checkout-breadcrumb a:hover {
+    color: #D8B98C !important;
+}
+
+/* Prevent unwanted heading and paragraph spacing */
+.checkout-hero h1,
+.checkout-hero p {
+    max-width: 750px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+    .checkout-hero {
+        padding: 40px 0 32px !important;
+    }
+
+    .checkout-hero h1 {
+        font-size: clamp(34px, 6vw, 44px) !important;
+    }
+
+    .checkout-hero p {
+        font-size: 13px;
+    }
+
+    .checkout-hero .checkout-breadcrumb {
+        margin-top: 17px;
+        gap: 9px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+    .checkout-hero {
+        padding: 32px 0 27px !important;
+    }
+
+    .checkout-hero .checkout-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 9px;
+    }
+
+    .checkout-hero h1 {
+        font-size: 36px !important;
+        line-height: 1.2;
+    }
+
+    .checkout-hero p {
+        max-width: 95%;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .checkout-hero .checkout-breadcrumb {
+        margin-top: 15px;
+        font-size: 10px;
+        gap: 8px;
+    }
+}
+
+/* Very small mobile screens */
+@media (max-width: 360px) {
+    .checkout-hero h1 {
+        font-size: 32px !important;
+    }
+
+    .checkout-hero {
+        padding: 28px 0 24px !important;
+    }
+}

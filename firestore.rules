@@ -1,0 +1,690 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // AUTHENTICATION HELPERS
+    // ==========================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid;
+    }
+
+    // Admin identity is provisioned by a trusted
+    // Admin SDK script, never by the browser.
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && exists(
+          /databases/$(database)/documents/admin_users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/admin_users/$(request.auth.uid)
+        ).data.active == true
+        && get(
+          /databases/$(database)/documents/admin_users/$(request.auth.uid)
+        ).data.email == request.auth.token.email;
+    }
+
+    function validAddress() {
+      return request.resource.data.keys().hasOnly([
+        'fullName',
+        'phone',
+        'whatsapp',
+        'addressLine1',
+        'addressLine2',
+        'city',
+        'state',
+        'pincode',
+        'googleMapsLink',
+        'isDefault',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.fullName is string
+      && request.resource.data.phone is string
+      && request.resource.data.whatsapp is string
+      && request.resource.data.addressLine1 is string
+      && request.resource.data.city is string
+      && request.resource.data.state is string
+      && request.resource.data.pincode is string
+      && request.resource.data.googleMapsLink is string
+      && request.resource.data.isDefault is bool;
+    }
+
+
+    // ==========================================
+    // CUSTOMER PROFILES
+    // users/{uid}
+    // ==========================================
+
+    match /users/{uid} {
+
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'whatsapp',
+          'profileCompleted',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.phone is string
+        && request.resource.data.whatsapp is string
+        && request.resource.data.profileCompleted is bool
+        && request.resource.data.profileCompleted == false;
+
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'whatsapp',
+          'profileCompleted',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'name',
+            'phone',
+            'whatsapp',
+            'profileCompleted',
+            'updatedAt'
+          ]);
+
+      allow delete: if false;
+
+
+      // CUSTOMER DELIVERY ADDRESSES
+
+      match /addresses/{addressId} {
+
+        allow read: if isOwner(uid) || isAdmin();
+
+        allow create, update: if
+          (isOwner(uid) || isAdmin())
+          && validAddress();
+
+        allow delete: if isOwner(uid) || isAdmin();
+
+      }
+
+    }
+
+
+    // ==========================================
+    // ADMINISTRATORS
+    // admin_users/{uid}
+    // ==========================================
+
+    match /admin_users/{uid} {
+
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Only trusted Admin SDK provisioning
+      // can create, modify or revoke admins.
+
+      allow create, update, delete: if false;
+
+    }
+
+
+    // ==========================================
+    // PRODUCTS
+    // ==========================================
+
+    match /products/{productId} {
+
+      allow read: if isSignedIn();
+
+      allow create, update, delete: if isAdmin();
+
+    }
+
+
+    // ==========================================
+    // CATEGORIES
+    // ==========================================
+
+    match /categories/{categoryId} {
+
+      allow read: if isSignedIn();
+
+      allow create, update, delete: if isAdmin();
+
+    }
+
+
+    // ==========================================
+    // EXCLUSIVE COLLECTIONS
+    // ==========================================
+
+    match /collections/{collectionId} {
+
+      allow read: if isSignedIn();
+
+      allow create, update, delete: if isAdmin();
+
+    }
+
+
+    // ==========================================
+    // SHOPPING CARTS
+    // carts/{uid}
+    // ==========================================
+
+    match /carts/{uid} {
+
+      allow read, create, update, delete: if isOwner(uid);
+
+    }
+
+
+    // ==========================================
+    // CUSTOMER ORDERS
+    // ==========================================
+
+    match /orders/{orderId} {
+
+      // Customers can read their own orders.
+      // Administrators can read all orders.
+
+      allow read: if isSignedIn()
+        && (
+          resource.data.customerId == request.auth.uid
+          || isAdmin()
+        );
+
+
+      // CUSTOMER ORDER CREATION
+
+      allow create: if isSignedIn()
+
+        && request.resource.data.keys().hasOnly([
+          'orderNumber',
+          'customerId',
+          'customerEmail',
+          'customerName',
+          'customerPhone',
+          'customerWhatsApp',
+          'deliveryAddress',
+          'addressId',
+          'items',
+          'itemCount',
+          'subtotal',
+          'deliveryCharge',
+          'codCharge',
+          'totalAmount',
+          'paymentMethod',
+          'paymentStatus',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.customerId == request.auth.uid
+
+        && request.resource.data.status == 'Order placed'
+
+        && request.resource.data.paymentMethod in ['COD', 'UPI']
+
+        && (
+          (
+            request.resource.data.paymentMethod == 'COD'
+            && request.resource.data.paymentStatus == 'Unpaid'
+          )
+          ||
+          (
+            request.resource.data.paymentMethod == 'UPI'
+            && request.resource.data.paymentStatus == 'Pending'
+          )
+        )
+
+        && request.resource.data.orderNumber is string
+        && request.resource.data.items is list
+        && request.resource.data.deliveryAddress is map
+        && request.resource.data.itemCount is int
+        && request.resource.data.itemCount > 0
+        && request.resource.data.subtotal is number
+        && request.resource.data.deliveryCharge is number
+        && request.resource.data.codCharge is number
+        && request.resource.data.totalAmount is number
+        && request.resource.data.totalAmount > 0;
+
+
+      // ==========================================
+      // PAYMENT STATUS TRANSITION VALIDATION
+      // ==========================================
+
+      function validPaymentStatusTransition() {
+
+        // Payment status remains unchanged.
+
+        return request.resource.data.paymentStatus
+          == resource.data.paymentStatus
+
+        ||
+
+        // UPI: Pending -> Paid.
+
+        (
+          resource.data.paymentMethod == 'UPI'
+          && resource.data.paymentStatus == 'Pending'
+          && request.resource.data.paymentStatus == 'Paid'
+        )
+
+        ||
+
+        // COD: Unpaid -> Paid.
+
+        (
+          resource.data.paymentMethod == 'COD'
+          && resource.data.paymentStatus == 'Unpaid'
+          && request.resource.data.paymentStatus == 'Paid'
+        );
+
+      }
+
+
+      // ==========================================
+      // ORDER STATUS TRANSITION VALIDATION
+      // ==========================================
+
+      function validOrderStatusTransition() {
+
+        // No status change.
+
+        return request.resource.data.status == resource.data.status
+
+        ||
+
+        // Order placed -> Order accepted.
+        // UPI must be paid before acceptance.
+        // COD may still be unpaid.
+
+        (
+          resource.data.status == 'Order placed'
+          && request.resource.data.status == 'Order accepted'
+          && (
+            resource.data.paymentMethod == 'COD'
+            || request.resource.data.paymentStatus == 'Paid'
+          )
+        )
+
+        ||
+
+        // Order accepted -> Order Shipped.
+
+        (
+          resource.data.status == 'Order accepted'
+          && request.resource.data.status == 'Order Shipped'
+        )
+
+        ||
+
+        // Order Shipped -> Order Delivered.
+        // All payment methods must be Paid.
+
+        (
+          resource.data.status == 'Order Shipped'
+          && request.resource.data.status == 'Order Delivered'
+          && request.resource.data.paymentStatus == 'Paid'
+        );
+
+      }
+
+
+     // ==========================================
+// ADMIN ORDER UPDATES
+// ==========================================
+
+allow update: if isAdmin()
+
+    // Only these four fields may be changed.
+    && request.resource.data.diff(resource.data)
+      .affectedKeys()
+      .hasOnly([
+        'status',
+        'paymentStatus',
+        'updatedAt',
+        'deliveredAt'
+      ])
+
+    // At least one meaningful status field
+    // must actually change.
+    && request.resource.data.diff(resource.data)
+      .affectedKeys()
+      .hasAny([
+        'status',
+        'paymentStatus'
+      ])
+
+    && request.resource.data.updatedAt is timestamp
+
+    && validPaymentStatusTransition()
+
+    && validOrderStatusTransition()
+
+    // ======================================
+    // DELIVERY TIMESTAMP PROTECTION
+    // ======================================
+
+    && (
+      (
+        // When an order is delivered,
+        // record its delivery timestamp.
+        request.resource.data.status == 'Order Delivered'
+
+        && (
+          (
+            // Existing delivery timestamp
+            // must never be modified.
+            'deliveredAt' in resource.data
+            && request.resource.data.deliveredAt
+              == resource.data.deliveredAt
+          )
+
+          ||
+
+          (
+            // First delivery transition:
+            // timestamp must equal request time.
+            !('deliveredAt' in resource.data)
+            && request.resource.data.deliveredAt
+              == request.time
+          )
+        )
+      )
+
+      ||
+
+      (
+        // Before delivery, deliveredAt
+        // must not be present.
+        request.resource.data.status != 'Order Delivered'
+        && !('deliveredAt' in request.resource.data)
+      )
+    );
+
+
+      // ==========================================
+      // ADMIN ORDER DELETION
+      // ==========================================
+
+      // Only verified, provisioned administrators
+      // can permanently delete customer orders.
+
+      allow delete: if isAdmin();
+
+    }
+
+
+    // ==========================================
+    // WEBSITE CONTENT
+    // ==========================================
+
+    match /site_content/{documentId} {
+
+      allow read: if isSignedIn();
+
+      allow create, update, delete: if isAdmin();
+
+    }
+
+
+    // ==========================================
+    // FAQS
+    // ==========================================
+
+    match /faqs/{faqId} {
+  // Customers can read FAQs without signing in.
+  allow read: if true;
+
+  // Only verified, authorized administrators can manage FAQs.
+  allow create: if isAdmin()
+    && request.resource.data.keys().hasOnly([
+      'question',
+      'answer',
+      'displayOrder',
+      'active',
+      'createdAt',
+      'updatedAt'
+    ])
+    && request.resource.data.question is string
+    && request.resource.data.question.size() >= 5
+    && request.resource.data.question.size() <= 200
+    && request.resource.data.answer is string
+    && request.resource.data.answer.size() >= 5
+    && request.resource.data.answer.size() <= 3000
+    && request.resource.data.displayOrder is int
+    && request.resource.data.displayOrder >= 0
+    && request.resource.data.displayOrder <= 999
+    && request.resource.data.active is bool
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.updatedAt == request.time;
+
+  allow update: if isAdmin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+      'question',
+      'answer',
+      'displayOrder',
+      'active',
+      'updatedAt'
+    ])
+    && request.resource.data.question is string
+    && request.resource.data.question.size() >= 5
+    && request.resource.data.question.size() <= 200
+    && request.resource.data.answer is string
+    && request.resource.data.answer.size() >= 5
+    && request.resource.data.answer.size() <= 3000
+    && request.resource.data.displayOrder is int
+    && request.resource.data.displayOrder >= 0
+    && request.resource.data.displayOrder <= 999
+    && request.resource.data.active is bool
+    && request.resource.data.updatedAt == request.time;
+
+  allow delete: if isAdmin();
+}
+
+
+    // ==========================================
+    // CONTACT MESSAGES
+    // ==========================================
+
+    match /contact_messages/{messageId} {
+
+  // Only administrators can view enquiries.
+  allow read: if isAdmin();
+
+  // Public customers can submit enquiries.
+  allow create: if request.resource.data.keys().hasOnly([
+      'name',
+      'phone',
+      'email',
+      'message',
+      'status',
+      'adminReply',
+      'adminNote',
+      'createdAt',
+      'updatedAt'
+    ])
+    && request.resource.data.name is string
+    && request.resource.data.name.size() >= 2
+    && request.resource.data.name.size() <= 80
+    && request.resource.data.phone is string
+    && request.resource.data.phone.size() >= 7
+    && request.resource.data.phone.size() <= 20
+    && request.resource.data.email is string
+    && request.resource.data.email.size() >= 5
+    && request.resource.data.email.size() <= 254
+    && request.resource.data.message is string
+    && request.resource.data.message.size() >= 10
+    && request.resource.data.message.size() <= 2000
+    && request.resource.data.status == 'New'
+    && request.resource.data.adminReply == ''
+    && request.resource.data.adminNote == ''
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.updatedAt == request.time;
+
+  // Only administrators can reply or update enquiry status.
+  allow update: if isAdmin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+      'adminReply',
+      'adminNote',
+      'status',
+      'repliedAt',
+      'updatedAt'
+    ])
+    && request.resource.data.adminReply is string
+    && request.resource.data.adminReply.size() <= 3000
+    && request.resource.data.adminNote is string
+    && request.resource.data.adminNote.size() <= 1000
+    && request.resource.data.status in [
+      'New',
+      'In Progress',
+      'Responded',
+      'Resolved'
+    ]
+    && request.resource.data.updatedAt == request.time
+    && (
+      !('repliedAt' in request.resource.data)
+      || request.resource.data.repliedAt == request.time
+    );
+
+  allow delete: if isAdmin();
+}
+
+
+    // ==========================================
+    // PAYMENT SETTINGS
+    // ==========================================
+
+    match /payment_settings/{documentId} {
+
+      allow read: if isSignedIn();
+
+      allow create, update, delete: if isAdmin();
+
+    }
+
+    
+    // ==========================================
+    // RETURN & REPLACEMENT REQUESTS
+    // return_requests/{orderId}
+    // ==========================================
+
+    match /return_requests/{orderId} {
+
+  // Allow customers to check a non-existent request document.
+  // Existing documents remain accessible only to their owner or an admin.
+  allow get: if isAdmin()
+    || (
+      isSignedIn()
+      && (
+        !exists(/databases/$(database)/documents/return_requests/$(orderId))
+        || resource.data.customerId == request.auth.uid
+      )
+    );
+
+  // Customers can only query their own requests.
+  allow list: if isAdmin()
+    || (
+      isSignedIn()
+      && resource.data.customerId == request.auth.uid
+    );
+
+  // Customer submits a replacement request.
+  allow create: if isSignedIn()
+    && request.resource.data.keys().hasOnly([
+      'orderId',
+      'orderNumber',
+      'customerId',
+      'customerName',
+      'customerEmail',
+      'items',
+      'totalAmount',
+      'reason',
+      'description',
+      'status',
+      'adminNote',
+      'deliveredAt',
+      'createdAt',
+      'updatedAt'
+    ])
+    && orderId == request.resource.data.orderId
+    && request.resource.data.customerId == request.auth.uid
+    && request.resource.data.status == 'Submitted'
+    && request.resource.data.reason in [
+      'Damaged product',
+      'Wrong product',
+      'Defective product',
+      'Missing parts',
+      'Other'
+    ]
+    && request.resource.data.description is string
+    && request.resource.data.description.size() >= 10
+    && request.resource.data.description.size() <= 1000
+    && request.resource.data.items is list
+    && request.resource.data.totalAmount is number
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.updatedAt == request.time
+    && exists(/databases/$(database)/documents/orders/$(orderId))
+    && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid
+    && get(/databases/$(database)/documents/orders/$(orderId)).data.status == 'Order Delivered'
+    && get(/databases/$(database)/documents/orders/$(orderId)).data.deliveredAt == request.resource.data.deliveredAt
+    && request.resource.data.deliveredAt is timestamp
+    && request.time >= request.resource.data.deliveredAt
+    && request.time < request.resource.data.deliveredAt + duration.value(32, 'h');
+
+  // Admin manages replacement requests.
+  allow update: if isAdmin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+      'status',
+      'adminNote',
+      'updatedAt'
+    ])
+    && request.resource.data.status in [
+      'Submitted',
+      'Under Review',
+      'Approved',
+      'Rejected',
+      'Replacement Processing',
+      'Replacement Shipped',
+      'Replacement Completed'
+    ]
+    && request.resource.data.adminNote is string
+    && request.resource.data.updatedAt is timestamp;
+
+  allow delete: if false;
+}
+
+
+
+    // ==========================================
+    // DEFAULT DENY
+    // ==========================================
+
+    match /{document=**} {
+
+      allow read, write: if false;
+
+    }
+
+  }
+}
