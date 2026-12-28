@@ -1,0 +1,371 @@
+
+/* =====================================================
+   ANEKYA — TERMS & CONDITIONS
+   Burgundy | Cream | Antique Gold
+===================================================== */
+
+.tc-main {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 55px 0 85px;
+}
+
+/* HERO */
+
+.tc-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 35px;
+    border: 1px solid rgba(184, 138, 85, 0.45);
+    border-radius: 18px;
+    background: linear-gradient(125deg, #40151A, #641D25 55%, #7A3037);
+    color: #FFF9F2;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(64, 21, 26, 0.12);
+}
+
+.tc-eyebrow {
+    display: block;
+    margin-bottom: 13px;
+    color: #D8B98C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.tc-hero h1 {
+    margin: 0;
+    color: #FFF5E8;
+    font: 600 clamp(34px, 5vw, 52px) "Playfair Display", serif;
+}
+
+.tc-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 19px 0;
+    color: #D8B98C;
+}
+
+.tc-ornament span {
+    width: 65px;
+    height: 1px;
+    background: #B88A55;
+}
+
+.tc-hero > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #F3E3D4;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tc-updated {
+    display: inline-block;
+    margin-top: 20px;
+    color: #D8B98C;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* CONTENT LAYOUT */
+
+.tc-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+/* TABLE OF CONTENTS */
+
+.tc-sidebar {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 23px 17px;
+    border: 1px solid #E9D9CB;
+    border-radius: 13px;
+    background: #FFF9F2;
+    box-shadow: 0 7px 24px rgba(64, 21, 26, 0.05);
+}
+
+.tc-sidebar h2 {
+    margin: 0 0 13px;
+    padding: 0 8px 13px;
+    border-bottom: 1px solid #E9D9CB;
+    color: #40151A;
+    font: 600 20px "Playfair Display", serif;
+}
+
+.tc-sidebar a {
+    padding: 9px 8px;
+    border-radius: 6px;
+    color: #806D68;
+    font-size: 11px;
+    line-height: 1.45;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tc-sidebar a:hover,
+.tc-sidebar a:focus-visible {
+    background: #F3E3D4;
+    color: #641D25;
+}
+
+/* POLICY CONTENT */
+
+.tc-content {
+    min-width: 0;
+}
+
+.tc-section {
+    position: relative;
+    margin-bottom: 17px;
+    padding: 27px 29px;
+    scroll-margin-top: 25px;
+    border: 1px solid #E9D9CB;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(64, 21, 26, 0.035);
+}
+
+.tc-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    margin-bottom: 13px;
+    border: 1px solid #D8B98C;
+    border-radius: 50%;
+    background: #F9EBDD;
+    color: #641D25;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tc-section h2 {
+    margin: 0 0 15px;
+    color: #40151A;
+    font: 600 clamp(21px, 2.5vw, 26px) "Playfair Display", serif;
+    line-height: 1.35;
+}
+
+.tc-section p {
+    margin: 0 0 13px;
+    color: #665653;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.tc-section p:last-child {
+    margin-bottom: 0;
+}
+
+.tc-section ul,
+.tc-section ol {
+    display: grid;
+    gap: 10px;
+    margin: 13px 0 17px;
+    padding-left: 22px;
+    list-style: disc;
+}
+
+.tc-section ol {
+    list-style: decimal;
+}
+
+.tc-section li {
+    padding-left: 3px;
+    color: #665653;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.tc-section li::marker {
+    color: #B88A55;
+}
+
+.tc-section strong {
+    color: #641D25;
+}
+
+/* IMPORTANT POLICY SECTIONS */
+
+.tc-highlight {
+    border-color: rgba(184, 138, 85, 0.55);
+    background: #FFFCF7;
+}
+
+.tc-highlight .tc-number {
+    background: #641D25;
+    color: #FFF9F2;
+}
+
+/* CONTACT CARD */
+
+.tc-contact-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px 15px;
+    margin: 19px 0;
+    padding: 20px;
+    border: 1px solid #E9D9CB;
+    border-radius: 9px;
+    background: #FFF9F2;
+}
+
+.tc-contact-card p {
+    margin: 0;
+    color: #40151A;
+    font-size: 12px;
+}
+
+.tc-contact-card a {
+    color: #641D25;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.tc-contact-card a:hover {
+    color: #B88A55;
+    text-decoration: underline;
+}
+
+/* CLOSING */
+
+.tc-closing {
+    padding: 32px 15px;
+    text-align: center;
+}
+
+.tc-closing > span {
+    color: #B88A55;
+    font-size: 25px;
+}
+
+.tc-closing p {
+    margin: 12px 0 5px;
+    color: #806D68;
+    font-size: 14px;
+}
+
+.tc-closing strong {
+    color: #641D25;
+    font: 600 23px "Playfair Display", serif;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .tc-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .tc-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .tc-sidebar h2 {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .tc-main {
+        width: 92%;
+        padding: 28px 0 55px;
+    }
+
+    .tc-hero {
+        padding: 38px 19px;
+        border-radius: 13px;
+    }
+
+    .tc-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .tc-hero h1 {
+        font-size: 34px;
+    }
+
+    .tc-hero > p {
+        font-size: 12px;
+    }
+
+    .tc-layout {
+        margin-top: 25px;
+    }
+
+    .tc-sidebar {
+        padding: 17px 13px;
+    }
+
+    .tc-sidebar a {
+        font-size: 10px;
+        padding: 8px 5px;
+    }
+
+    .tc-section {
+        padding: 21px 18px;
+        margin-bottom: 13px;
+    }
+
+    .tc-section h2 {
+        font-size: 22px;
+    }
+
+    .tc-section p,
+    .tc-section li {
+        font-size: 12px;
+    }
+
+    .tc-contact-card {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 15px;
+    }
+
+    .tc-contact-card p:not(:first-child) {
+        margin-top: 12px;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .tc-hero h1 {
+        font-size: 29px;
+    }
+
+    .tc-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .tc-section {
+        padding: 19px 15px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .tc-sidebar a {
+        transition: none;
+    }
+}
