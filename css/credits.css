@@ -1,0 +1,771 @@
+
+/* =========================================================
+   ANEKYA — CREDITS PAGE
+   Elegant editorial profile cards.
+   Shared header/footer CSS remains untouched.
+   ========================================================= */
+
+:root {
+    --credits-burgundy: #641D25;
+    --credits-deep-wine: #40151A;
+    --credits-cream: #F9EBDD;
+    --credits-soft-cream: #FFF9F2;
+    --credits-gold: #B88A55;
+    --credits-light-gold: #D8B98C;
+    --credits-text: #4B3431;
+    --credits-muted: #806E66;
+    --credits-border: rgba(100, 29, 37, 0.13);
+}
+
+/* MAIN */
+
+.credits-main {
+    width: 100%;
+    overflow: hidden;
+    background: var(--credits-soft-cream);
+    color: var(--credits-text);
+    font-family: 'Lato', sans-serif;
+}
+
+/* HERO */
+
+.credits-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+    padding: 100px 24px 88px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(216,185,140,.24), transparent 58%),
+        linear-gradient(145deg, #FFF9F2, #F7EBDD);
+    border-bottom: 1px solid var(--credits-border);
+}
+
+.credits-hero::before,
+.credits-hero::after {
+    content: "✦";
+    position: absolute;
+    z-index: -1;
+    color: rgba(184,138,85,.16);
+    font-family: 'Playfair Display', serif;
+    font-size: 150px;
+    line-height: 1;
+}
+
+.credits-hero::before {
+    left: 7%;
+    top: 20%;
+    transform: rotate(-18deg);
+}
+
+.credits-hero::after {
+    right: 7%;
+    bottom: 8%;
+    font-size: 105px;
+    transform: rotate(18deg);
+}
+
+.credits-eyebrow,
+.credits-kicker {
+    display: inline-block;
+    color: var(--credits-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.credits-hero h1 {
+    margin: 17px 0 0;
+    color: var(--credits-deep-wine);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 70px);
+    font-weight: 500;
+    line-height: 1.12;
+}
+
+.credits-hero h1 em {
+    color: var(--credits-burgundy);
+    font-weight: 400;
+}
+
+.credits-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 25px auto;
+    color: var(--credits-gold);
+    font-size: 17px;
+}
+
+.credits-ornament span {
+    width: 58px;
+    height: 1px;
+    background: var(--credits-light-gold);
+}
+
+.credits-hero > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--credits-muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.credits-hero-tagline {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--credits-burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* TEAM INTRODUCTION */
+
+.credits-team-section {
+    max-width: 1240px;
+    width: calc(100% - 64px);
+    margin: 0 auto;
+    padding: 88px 0 105px;
+}
+
+.credits-section-heading {
+    margin-bottom: 52px;
+    text-align: center;
+}
+
+.credits-section-heading h2 {
+    margin: 13px 0 10px;
+    color: var(--credits-deep-wine);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(33px, 4vw, 46px);
+    font-weight: 500;
+}
+
+.credits-section-heading h2 em {
+    color: var(--credits-burgundy);
+    font-weight: 400;
+}
+
+.credits-section-heading p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--credits-muted);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+/* PYRAMID GRID */
+
+.credits-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 28px;
+}
+
+/* PROFILE CARD */
+
+.credits-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px 32px 27px;
+    overflow: hidden;
+    background:
+        linear-gradient(150deg, rgba(255,255,255,.99), rgba(255,251,246,.98));
+    border: 1px solid rgba(184,138,85,.28);
+    border-radius: 4px;
+    box-shadow: 0 16px 42px rgba(64,21,26,.055);
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.credits-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--credits-deep-wine),
+        var(--credits-gold),
+        var(--credits-deep-wine)
+    );
+}
+
+.credits-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -72px;
+    top: 110px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(184,138,85,.075);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 17px rgba(184,138,85,.025),
+        0 0 0 35px rgba(184,138,85,.018);
+    pointer-events: none;
+}
+
+.credits-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184,138,85,.58);
+    box-shadow: 0 24px 52px rgba(64,21,26,.105);
+}
+
+/* CENTRED DEVELOPER CARD */
+
+.credits-card-developer {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 790px);
+    margin-top: 20px;
+    padding-left: 42px;
+    padding-right: 42px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(243,227,212,.42), transparent 48%),
+        linear-gradient(150deg, #FFFFFF, #FFF9F2);
+}
+
+/* CARD HEADER */
+
+.credits-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.credits-card-index {
+    color: rgba(100,29,37,.45);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.credits-card-index i {
+    color: #A99A8D;
+    font-family: 'Lato', sans-serif;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.credits-role-label {
+    padding: 7px 11px;
+    border: 1px solid rgba(184,138,85,.38);
+    color: var(--credits-gold);
+    background: rgba(249,235,221,.35);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* AVATARS */
+
+.credits-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.credits-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 102px;
+    height: 102px;
+    margin: 2px auto 21px;
+    border: 1px solid rgba(184,138,85,.72);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFDF9, #EEDCC9);
+    box-shadow:
+        0 0 0 6px #FFFFFF,
+        0 0 0 7px rgba(184,138,85,.22),
+        0 12px 25px rgba(64,21,26,.08);
+}
+
+.credits-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(184,138,85,.48);
+    border-radius: 50%;
+}
+
+.credits-avatar span {
+    color: var(--credits-burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.credits-avatar-sweety {
+    background: radial-gradient(circle at 35% 30%, #FFFDF9, #EAD6CC);
+}
+
+.credits-avatar-pranjal {
+    background: radial-gradient(circle at 35% 30%, #FFFDF9, #E9D6B9);
+}
+
+/* PERSON HEADING */
+
+.credits-person-heading h3 {
+    margin: 0;
+    color: var(--credits-deep-wine);
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -.35px;
+}
+
+.credits-person-heading p {
+    margin: 9px 0 0;
+    color: var(--credits-gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.55px;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.credits-person-heading p span {
+    padding: 0 4px;
+    color: var(--credits-burgundy);
+}
+
+/* EDITORIAL QUOTE */
+
+.credits-quote {
+    position: relative;
+    margin: 29px 0 18px;
+    padding: 17px 20px 17px 43px;
+    border-left: 2px solid var(--credits-gold);
+    background:
+        linear-gradient(90deg, rgba(243,227,212,.55), rgba(249,235,221,.12));
+    color: var(--credits-burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.65;
+}
+
+.credits-quote > span {
+    position: absolute;
+    top: 7px;
+    left: 13px;
+    color: rgba(184,138,85,.7);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-style: normal;
+    line-height: 1;
+}
+
+/* BIOGRAPHY */
+
+.credits-bio {
+    margin: 0 0 25px;
+    color: var(--credits-muted);
+    font-size: 12.5px;
+    line-height: 1.95;
+    text-align: left;
+}
+
+/* CONTRIBUTIONS */
+
+.credits-contributions {
+    display: grid;
+    gap: 0;
+}
+
+.credits-contribution {
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr);
+    gap: 13px;
+    padding: 17px 0;
+    border-top: 1px solid rgba(100,29,37,.09);
+}
+
+.credits-contribution-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(184,138,85,.35);
+    border-radius: 50%;
+    color: var(--credits-gold);
+    background: #FFF9F2;
+}
+
+.credits-contribution-icon i {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.65;
+}
+
+.credits-contribution h4 {
+    margin: 0 0 6px;
+    color: var(--credits-burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.credits-contribution p {
+    margin: 0;
+    color: var(--credits-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CARD SIGN-OFF */
+
+.credits-card-signoff {
+    position: relative;
+    margin: 17px 0 24px;
+    padding: 17px 18px;
+    border: 1px solid rgba(184,138,85,.23);
+    background: rgba(249,235,221,.42);
+    text-align: center;
+}
+
+.credits-card-signoff span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--credits-gold);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.credits-card-signoff p {
+    margin: 0;
+    color: var(--credits-deep-wine);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* SOCIAL LINKS */
+
+.credits-social-area {
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--credits-border);
+    text-align: center;
+}
+
+.credits-social-heading {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--credits-gold);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.credits-social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.credits-social-links a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(100,29,37,.16);
+    border-radius: 50%;
+    color: var(--credits-burgundy);
+    background: #FFF9F2;
+    text-decoration: none;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.credits-social-links a img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.credits-social-links a i {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+}
+
+
+.credits-social-links a:hover {
+    transform: translateY(-3px);
+    border-color: var(--credits-burgundy);
+    background: #F3E3D4;
+    box-shadow: 0 5px 12px rgba(64,21,26,.09);
+}
+
+/* CLOSING SECTION */
+
+.credits-closing {
+    position: relative;
+    padding: 78px 24px 85px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(216,185,140,.13), transparent 60%),
+        var(--credits-deep-wine);
+}
+
+.credits-closing-ornament {
+    margin-bottom: 18px;
+    color: var(--credits-light-gold);
+    font-size: 22px;
+}
+
+.credits-closing > span {
+    color: var(--credits-light-gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.credits-closing h2 {
+    margin: 20px 0;
+    color: var(--credits-soft-cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.credits-closing h2 em {
+    color: var(--credits-light-gold);
+    font-weight: 400;
+}
+
+.credits-closing p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: rgba(255,249,242,.72);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.credits-closing strong {
+    display: inline-block;
+    margin-top: 26px;
+    color: var(--credits-light-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .credits-hero {
+        padding: 78px 24px 70px;
+    }
+
+    .credits-team-section {
+        width: calc(100% - 40px);
+        padding: 72px 0 82px;
+    }
+
+    .credits-team-grid {
+        gap: 18px;
+    }
+
+    .credits-card {
+        padding: 26px 23px 24px;
+    }
+
+    .credits-card-developer {
+        width: min(100%, 740px);
+    }
+
+    .credits-person-heading h3 {
+        font-size: 25px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .credits-hero {
+        padding: 65px 22px 58px;
+    }
+
+    .credits-hero::before {
+        left: -45px;
+        font-size: 100px;
+    }
+
+    .credits-hero::after {
+        right: -35px;
+        font-size: 75px;
+    }
+
+    .credits-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .credits-hero > p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .credits-team-section {
+        width: calc(100% - 30px);
+        padding: 62px 0 70px;
+    }
+
+    .credits-section-heading {
+        margin-bottom: 34px;
+    }
+
+    .credits-section-heading p {
+        font-size: 12px;
+    }
+
+    .credits-team-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .credits-card {
+        padding: 25px 22px 23px;
+    }
+
+    .credits-card-developer {
+        grid-column: auto;
+        width: 100%;
+        margin-top: 0;
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .credits-person-heading h3 {
+        font-size: 26px;
+    }
+
+    .credits-quote {
+        font-size: 14px;
+    }
+
+    .credits-bio {
+        font-size: 12.5px;
+    }
+
+    .credits-closing {
+        padding: 65px 22px 70px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .credits-card {
+        padding: 22px 17px;
+    }
+
+    .credits-card-developer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .credits-card-index i {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .credits-contribution {
+        grid-template-columns: 32px minmax(0,1fr);
+        gap: 10px;
+    }
+
+    .credits-contribution-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .credits-contribution-icon i {
+        width: 14px;
+        height: 14px;
+    }
+
+    .credits-social-links {
+        gap: 8px;
+    }
+
+    .credits-social-links a {
+        width: 35px;
+        height: 35px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .credits-card,
+    .credits-social-links a {
+        transition: none;
+    }
+
+    .credits-card:hover,
+    .credits-social-links a:hover {
+        transform: none;
+    }
+
+}
+
+
+/* LinkedIn logo */
+.credits-social-links a .credits-linkedin-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--credits-burgundy);
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.8px;
+    padding: 0 1px 1px 0;
+}
