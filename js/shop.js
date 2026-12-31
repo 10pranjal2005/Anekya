@@ -46,6 +46,13 @@ const catalogueDescription =
 const shopToast = document.getElementById("shopToast");
 
 const cartCount = document.getElementById("cartCount");
+// PRODUCT IMAGE ZOOM
+const productZoomDialog = document.getElementById("productZoomDialog");
+const productZoomImage = document.getElementById("productZoomImage");
+const productZoomViewport = document.getElementById("productZoomViewport");
+const productZoomTitle = document.getElementById("productZoomTitle");
+const productZoomHint = document.getElementById("productZoomHint");
+const closeProductZoom = document.getElementById("closeProductZoom");
 
 
 /* ==========================================
@@ -462,6 +469,134 @@ function imageFallback(image) {
 window.imageFallback = imageFallback;
 
 /* ==========================================
+   PRODUCT IMAGE ZOOM
+========================================== */
+
+let productImageZoomed = false;
+
+function openProductZoom(image) {
+
+    if (!image || !image.src) return;
+
+    productZoomImage.src = image.src;
+    productZoomImage.alt = image.alt || "ANEKYA product preview";
+
+    productZoomTitle.textContent =
+        image.alt || "Product Preview";
+
+    productZoomImage.style.transform = "scale(1)";
+    productZoomImage.style.transformOrigin = "center center";
+
+    productImageZoomed = false;
+
+    productZoomHint.textContent =
+        "Move your cursor over the image to explore the details.";
+
+    if (!productZoomDialog.open) {
+        productZoomDialog.showModal();
+    }
+}
+
+function closeProductZoomModal() {
+
+    productImageZoomed = false;
+
+    productZoomImage.style.transform = "scale(1)";
+
+    if (productZoomDialog.open) {
+        productZoomDialog.close();
+    }
+}
+
+function updateProductZoomPosition(event) {
+
+    if (event.pointerType === "touch") return;
+
+    const bounds = productZoomViewport.getBoundingClientRect();
+
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+
+    productZoomImage.style.transformOrigin =
+        `${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`;
+}
+
+productZoomViewport.addEventListener("pointermove", event => {
+
+    if (event.pointerType === "touch") return;
+
+    productZoomImage.style.transform = "scale(2.2)";
+
+    updateProductZoomPosition(event);
+
+});
+
+productZoomViewport.addEventListener("pointerleave", () => {
+
+    productZoomImage.style.transform = "scale(1)";
+    productZoomImage.style.transformOrigin = "center center";
+
+});
+
+productZoomViewport.addEventListener("click", event => {
+
+    if (event.pointerType === "touch") return;
+
+    productZoomImage.style.transform =
+        productZoomImage.style.transform === "scale(1)"
+            ? "scale(2.2)"
+            : "scale(1)";
+
+});
+
+productZoomViewport.addEventListener("pointerdown", event => {
+
+    if (event.pointerType !== "touch") return;
+
+    productImageZoomed = !productImageZoomed;
+
+    productZoomImage.style.transform =
+        productImageZoomed ? "scale(2.2)" : "scale(1)";
+
+    if (productImageZoomed) {
+
+        updateProductZoomPosition(event);
+
+        productZoomHint.textContent =
+            "Tap the image again to return to the full view.";
+
+    } else {
+
+        productZoomImage.style.transformOrigin = "center center";
+
+        productZoomHint.textContent =
+            "Tap the image to zoom in.";
+
+    }
+
+});
+
+closeProductZoom.addEventListener("click", closeProductZoomModal);
+
+productZoomDialog.addEventListener("click", event => {
+
+    if (event.target === productZoomDialog) {
+        closeProductZoomModal();
+    }
+
+});
+
+productZoomDialog.addEventListener("close", () => {
+
+    productZoomImage.removeAttribute("src");
+    productZoomImage.style.transform = "scale(1)";
+    productZoomImage.style.transformOrigin = "center center";
+
+    productImageZoomed = false;
+
+});
+
+/* ==========================================
    RENDER PRODUCTS
 ========================================== */
 
@@ -604,6 +739,9 @@ function renderProducts() {
                         src="${imageURL}"
                         alt="${escapeHTML(product.name)}"
                         loading="lazy"
+                        tabindex="0"
+                        role="button"
+                        aria-label="View larger image of ${escapeHTML(product.name)}"
                         onerror="imageFallback(this)"
                     >
 
@@ -1197,11 +1335,36 @@ collectionGrid.addEventListener("keydown", event => {
 });
 
 productGrid.addEventListener("click", event => {
+
+    const image = event.target.closest(".product-image");
+
+    if (image) {
+        openProductZoom(image);
+        return;
+    }
+
     const button = event.target.closest("[data-product-id]");
 
     if (!button || button.disabled) return;
 
     addToCart(button.dataset.productId);
+
+});
+
+productGrid.addEventListener("keydown", event => {
+
+    const image = event.target.closest(".product-image");
+
+    if (!image) return;
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        openProductZoom(image);
+
+    }
+
 });
 
 document.getElementById("clearFiltersButton")

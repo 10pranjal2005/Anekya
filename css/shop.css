@@ -2079,3 +2079,128 @@
         background-position: center center;
     }
 }
+
+/* ==========================================
+   ANEKYA PRODUCT IMAGE ZOOM MODAL
+========================================== */
+
+.product-zoom-dialog {
+    width: min(850px, calc(100% - 30px));
+    max-width: 850px;
+    max-height: 92vh;
+    margin: auto;
+    padding: 22px;
+    border: 1px solid rgba(184, 138, 85, 0.45);
+    background: var(--soft-cream);
+    color: var(--deep-wine);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+}
+
+.product-zoom-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-zoom-dialog::backdrop {
+    background: rgba(35, 15, 18, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+.product-zoom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.product-zoom-header h2 {
+    color: var(--deep-wine);
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.product-zoom-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--burgundy);
+    cursor: pointer;
+}
+
+.product-zoom-close:hover {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+.product-zoom-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.product-zoom-viewport {
+    position: relative;
+    width: 100%;
+    height: min(65vh, 620px);
+    overflow: hidden;
+    background: var(--warm-cream);
+    cursor: zoom-in;
+    touch-action: pan-y;
+}
+
+.product-zoom-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.product-zoom-hint {
+    margin-top: 13px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.product-image[role="button"] {
+    cursor: zoom-in;
+}
+
+.product-image[role="button"]:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+}
+
+@media (max-width: 650px) {
+
+    .product-zoom-dialog {
+        width: calc(100% - 20px);
+        max-height: 90vh;
+        padding: 13px;
+    }
+
+    .product-zoom-header h2 {
+        font-size: 19px;
+    }
+
+    .product-zoom-viewport {
+        height: min(65vh, 520px);
+    }
+
+    .product-zoom-hint {
+        font-size: 11px;
+    }
+
+}

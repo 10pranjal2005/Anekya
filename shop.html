@@ -535,6 +535,49 @@
 
 </footer>
 
+<!-- PRODUCT IMAGE ZOOM MODAL -->
+<dialog
+    class="product-zoom-dialog"
+    id="productZoomDialog"
+    aria-labelledby="productZoomTitle">
+
+    <div class="product-zoom-header">
+
+        <h2 id="productZoomTitle">Product Preview</h2>
+
+        <button
+            type="button"
+            class="product-zoom-close"
+            id="closeProductZoom"
+            aria-label="Close product preview">
+
+            <i data-lucide="x" aria-hidden="true"></i>
+
+        </button>
+
+    </div>
+
+    <div
+        class="product-zoom-viewport"
+        id="productZoomViewport">
+
+        <img
+            id="productZoomImage"
+            class="product-zoom-image"
+            alt=""
+            draggable="false">
+
+    </div>
+
+    <p
+        class="product-zoom-hint"
+        id="productZoomHint">
+
+        Move your cursor over the image to explore the details.
+
+    </p>
+
+</dialog>
 
     <!-- ADD TO CART MESSAGE -->
 
