@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anekya-474d5.web.app/sitemap.xml
