@@ -21,7 +21,9 @@ import {
     updateDoc,
     collection,
     addDoc,
-    serverTimestamp
+    serverTimestamp,
+    runTransaction,
+    onSnapshot
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 
@@ -61,6 +63,93 @@ const profileSubmitButton =
 
 let authFlowBusy = false;
 let authInitialized = false;
+
+/* ==========================================
+   REGISTERED CUSTOMER COUNTER
+========================================== */
+
+async function recordRegisteredCustomer(uid) {
+
+    const statsRef = doc(
+        db,
+        "customer_stats",
+        "public"
+    );
+
+    const claimRef = doc(
+        db,
+        "customer_counter_claims",
+        uid
+    );
+
+    await runTransaction(db, async transaction => {
+
+        const statsSnapshot = await transaction.get(statsRef);
+        const claimSnapshot = await transaction.get(claimRef);
+
+        if (!statsSnapshot.exists()) {
+            throw new Error("Customer counter is not initialized.");
+        }
+
+        // Prevent duplicate counting for the same account.
+        if (claimSnapshot.exists()) {
+            return;
+        }
+
+        const currentCount =
+            statsSnapshot.data().totalRegisteredCustomers;
+
+        transaction.update(statsRef, {
+            totalRegisteredCustomers: currentCount + 1,
+            updatedAt: serverTimestamp()
+        });
+
+        transaction.set(claimRef, {
+            uid: uid,
+            createdAt: serverTimestamp()
+        });
+
+    });
+
+}
+
+/* ==========================================
+   LIVE CUSTOMER COUNTER
+========================================== */
+
+const customerCountElement =
+    document.getElementById("customerCount");
+
+if (customerCountElement) {
+
+    const statsRef = doc(
+        db,
+        "customer_stats",
+        "public"
+    );
+
+    onSnapshot(statsRef, snapshot => {
+
+        if (!snapshot.exists()) {
+            customerCountElement.textContent = "—";
+            return;
+        }
+
+        const count =
+            snapshot.data().totalRegisteredCustomers;
+
+        customerCountElement.textContent =
+            Number(count).toLocaleString("en-IN");
+
+    }, error => {
+
+        console.error("Customer counter error:", error);
+
+        customerCountElement.textContent = "—";
+
+    });
+
+}
 
 
 /* ==========================================
@@ -550,6 +639,19 @@ registerForm.addEventListener("submit", async event => {
             updatedAt: serverTimestamp()
 
         });
+
+        try {
+
+    await recordRegisteredCustomer(user.uid);
+
+} catch (counterError) {
+
+    console.error(
+        "Customer counter update failed:",
+        counterError
+    );
+
+}
 
         document.getElementById("profileName").value = name;
 

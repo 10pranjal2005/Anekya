@@ -1425,3 +1425,76 @@
     }
 
 }
+
+/* ==========================================
+   REGISTERED CUSTOMER COUNTER
+========================================== */
+
+.auth-customer-counter {
+    position: relative;
+    z-index: 1;
+    margin-top: 35px;
+    padding: 20px 22px;
+    max-width: 390px;
+
+    border: 1px solid rgba(216, 185, 140, 0.28);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(5px);
+}
+
+.auth-counter-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #D8B98C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.auth-counter-number {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 5px;
+
+    color: #FFF7ED;
+    font-family: var(--font-heading);
+    font-size: 43px;
+    line-height: 1.1;
+}
+
+.auth-counter-plus {
+    color: #D8B98C;
+    font-size: 25px;
+}
+
+.auth-customer-counter strong {
+    display: block;
+    color: #FFF7ED;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.auth-customer-counter p {
+    margin-top: 7px;
+    color: rgba(255, 249, 242, 0.65);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+
+    .auth-customer-counter {
+        margin-top: 25px;
+        padding: 16px 18px;
+        max-width: 100%;
+    }
+
+    .auth-counter-number {
+        font-size: 36px;
+    }
+
+}

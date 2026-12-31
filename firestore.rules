@@ -675,6 +675,84 @@ allow update: if isAdmin()
 }
 
 
+// ==========================================
+// PUBLIC CUSTOMER COUNT
+// customer_stats/public
+// ==========================================
+
+match /customer_stats/{statsId} {
+
+    allow read: if statsId == "public";
+
+    allow create, delete: if false;
+
+    allow update: if statsId == "public"
+        && isSignedIn()
+
+        && request.resource.data.keys().hasAll([
+            'totalRegisteredCustomers',
+            'updatedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+            'totalRegisteredCustomers',
+            'updatedAt'
+        ])
+
+        && request.resource.data.totalRegisteredCustomers is int
+
+        && request.resource.data.totalRegisteredCustomers
+            == resource.data.totalRegisteredCustomers + 1
+
+        && request.resource.data.updatedAt == request.time
+
+        && !exists(
+            /databases/$(database)/documents/customer_counter_claims/$(request.auth.uid)
+        )
+
+        && getAfter(
+            /databases/$(database)/documents/customer_counter_claims/$(request.auth.uid)
+        ).data.uid == request.auth.uid;
+
+}
+
+
+// ==========================================
+// PRIVATE ONE-TIME CUSTOMER CLAIMS
+// customer_counter_claims/{uid}
+// ==========================================
+
+match /customer_counter_claims/{uid} {
+
+    allow read: if isOwner(uid);
+
+    allow create: if isOwner(uid)
+
+        && request.resource.data.keys().hasAll([
+            'uid',
+            'createdAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+            'uid',
+            'createdAt'
+        ])
+
+        && request.resource.data.uid == uid
+
+        && request.resource.data.createdAt == request.time
+
+        && getAfter(
+            /databases/$(database)/documents/customer_stats/public
+        ).data.totalRegisteredCustomers
+
+        == get(
+            /databases/$(database)/documents/customer_stats/public
+        ).data.totalRegisteredCustomers + 1;
+
+    allow update, delete: if false;
+
+}
 
     // ==========================================
     // DEFAULT DENY
